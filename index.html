@@ -18,9 +18,18 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --navy-bar: #1a243b;
+      --navy-panel: #192238;
+      --lime-accent: #8cc63f;
+      --lime-bright: #a3d94b;
+      --pill-metal: linear-gradient(180deg, #b8bfc9 0%, #8e96a3 48%, #5e6672 52%, #474e59 100%);
+      --pill-metal-active: linear-gradient(180deg, #dce3ec 0%, #aeb7c4 48%, #737d8c 52%, #596270 100%);
+    }
+
     body {
       font-family: 'Inter', sans-serif;
-      background: #181d3f;
+      background: #141c2e;
       color: #ffffff;
       min-height: 100vh;
       overflow-x: hidden;
@@ -30,7 +39,7 @@
       display: none !important;
     }
 
-    /* Navbar */
+    /* Navbar Atas sesuai desain katalog-depan */
     .navbar {
       position: sticky;
       top: 0;
@@ -39,9 +48,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 4%;
-      background: linear-gradient(90deg, #0b193d 0%, #16244f 52%, #0b193d 100%);
-      border-bottom: 2px solid #b5d344;
+      padding: 10px 3.5%;
+      background: linear-gradient(90deg, #161f33 0%, #202c47 50%, #161f33 100%);
+      border-bottom: 3px solid var(--lime-accent);
       gap: 16px;
     }
 
@@ -60,18 +69,18 @@
     }
 
     .logo-img {
-      height: 40px;
+      height: 42px;
       width: auto;
       max-width: 48px;
       object-fit: contain;
     }
 
     .badge-fallback {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
-      background: rgba(181, 211, 68, 0.16);
-      border: 1.5px solid #b5d344;
+      background: rgba(140, 198, 63, 0.18);
+      border: 1.5px solid var(--lime-accent);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -82,17 +91,18 @@
 
     .brand-sub {
       display: inline-block;
-      background: #e2e8d5;
+      background: #d8dec8;
       color: #111827;
       font-size: 10.5px;
       font-weight: 700;
       padding: 1px 6px;
       margin-bottom: 2px;
+      border-radius: 2px;
     }
 
     .brand-title {
       display: block;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.15;
@@ -101,37 +111,40 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 24px;
       list-style: none;
     }
 
+    /* Tombol Kapsul Metalik */
     .pill-btn {
-      background: linear-gradient(180deg, #dde4d6 0%, #aeb8a6 45%, #576053 55%, #2a3028 100%);
-      color: #111827;
-      border: 1.5px solid #edf2e8;
-      padding: 6px 24px;
+      background: var(--pill-metal);
+      color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 26px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       font-style: italic;
       cursor: pointer;
-      box-shadow: 0 3px 9px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.85);
-      transition: transform 0.15s, filter 0.2s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      transition: transform 0.15s, filter 0.2s, background 0.2s;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
     .pill-btn:hover,
     .pill-btn.active {
-      filter: brightness(1.08);
+      background: var(--pill-metal-active);
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
-    /* Halaman Katalog / Beranda */
+    /* Halaman 1: Katalog Beranda (opsional jika ingin tetap dipakai) */
     .catalog-hero {
       min-height: calc(100vh - 70px);
       padding: 28px 5% 24px;
       background:
         radial-gradient(circle at 78% 45%, rgba(56, 189, 248, 0.12), transparent 44%),
-        radial-gradient(circle at 15% 25%, rgba(181, 211, 68, 0.08), transparent 42%),
+        radial-gradient(circle at 15% 25%, rgba(140, 198, 63, 0.08), transparent 42%),
         linear-gradient(135deg, #212549 0%, #171b38 55%, #1d2144 100%);
       display: flex;
       flex-direction: column;
@@ -173,7 +186,7 @@
       padding-left: 20px;
       padding-bottom: 18px;
       margin-bottom: 20px;
-      border-bottom: 2px solid #b5d344;
+      border-bottom: 2px solid var(--lime-accent);
     }
 
     .cta-row {
@@ -184,7 +197,7 @@
     }
 
     .btn-eksplor {
-      background: linear-gradient(180deg, #dde4d6 0%, #aeb8a6 44%, #576053 56%, #2a3028 100%);
+      background: var(--pill-metal-active);
       color: #111827;
       border: 2px solid #edf2e8;
       padding: 13px 46px;
@@ -201,7 +214,6 @@
       transform: translateY(-2px);
     }
 
-    /* Visual Kanan: Mockup HP */
     .phone-showcase {
       position: relative;
       display: flex;
@@ -229,7 +241,7 @@
       max-width: 310px;
       margin: 0 auto;
       background: #0d1326;
-      border: 2px solid rgba(181, 211, 68, 0.45);
+      border: 2px solid rgba(140, 198, 63, 0.45);
       border-radius: 28px;
       padding: 16px;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
@@ -243,7 +255,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(181, 211, 68, 0.28);
+      border: 1px solid rgba(140, 198, 63, 0.28);
     }
 
     .layer-chip {
@@ -284,13 +296,13 @@
       margin-top: 2px;
     }
 
-    /* Halaman 2: Dashboard Peta + Panel Samping */
+    /* Halaman 2: Layout Peta + Sidebar Kanan sesuai katalog-depan */
     #map-view {
       height: calc(100vh - 70px);
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 350px;
-      background: #0d211a;
+      grid-template-columns: 1fr 315px;
+      background: #1a243b;
       overflow: hidden;
     }
 
@@ -303,157 +315,297 @@
     #map {
       width: 100%;
       height: 100%;
-      background: #e2e8f0;
+      background: #f8fafc;
     }
 
+    /* Basemap Switcher Kapsul di Kiri Atas Peta */
+    .basemap-capsule-box {
+      position: absolute;
+      top: 14px;
+      left: 52px;
+      z-index: 950;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .stack-icon {
+      width: 34px;
+      height: 34px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+    }
+
+    .basemap-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .basemap-pill {
+      background: var(--pill-metal);
+      color: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+      transition: transform 0.14s, filter 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+
+    .basemap-pill:hover {
+      filter: brightness(1.06);
+      transform: translateX(1px);
+    }
+
+    .basemap-pill.active {
+      background: var(--pill-metal-active);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(140, 198, 63, 0.65), 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* North Arrow di Kanan Atas Kanvas Peta */
+    .north-arrow-box {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .north-letter {
+      font-size: 14px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1;
+      margin-bottom: 2px;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Sidebar Kanan sesuai katalog-depan */
     .side-dashboard {
-      background: #10261e;
-      border-left: 1px solid rgba(181, 211, 68, 0.28);
-      padding: 16px;
+      background: #1b253d;
+      border-left: 2px solid #2d3b5c;
+      padding: 12px 12px 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
-    .dash-card {
-      background: rgba(19, 46, 36, 0.78);
-      border: 1px solid rgba(167, 243, 208, 0.18);
-      border-radius: 14px;
-      padding: 14px;
+    .search-top-wrap {
+      padding: 2px 2px 4px;
     }
 
-    .dash-card-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: #bef264;
-      margin-bottom: 10px;
+    .search-top-label {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 7px;
+      letter-spacing: 0.2px;
+    }
+
+    .search-pill-row {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-    }
-
-    /* Pencarian Multi-Layer */
-    .search-group {
-      display: flex;
       gap: 6px;
     }
 
-    .search-input {
+    .search-pill-box {
+      position: relative;
       flex: 1;
-      background: rgba(11, 28, 22, 0.85);
-      border: 1px solid rgba(167, 243, 208, 0.28);
-      border-radius: 8px;
-      padding: 8px 10px;
-      color: #ffffff;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon-svg {
+      position: absolute;
+      left: 11px;
+      width: 16px;
+      height: 16px;
+      color: #111827;
+      pointer-events: none;
+    }
+
+    .search-input-white {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 7px 12px 7px 34px;
+      color: #111827;
       font-size: 12.5px;
+      font-weight: 500;
       outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
     }
 
-    .search-input:focus {
-      border-color: #bef264;
+    .search-input-white::placeholder {
+      color: #64748b;
     }
 
-    .search-input::placeholder {
-      color: #94a3b8;
-    }
-
-    .btn-reset-search {
-      background: rgba(181, 211, 68, 0.18);
-      color: #ecfccb;
-      border: 1px solid rgba(181, 211, 68, 0.45);
-      border-radius: 8px;
-      padding: 0 11px;
-      font-size: 12px;
-      font-weight: 600;
+    .btn-reset-mini {
+      background: var(--pill-metal);
+      color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .btn-reset-search:hover {
-      background: rgba(181, 211, 68, 0.3);
-    }
-
     .search-status {
-      margin-top: 7px;
-      font-size: 11px;
-      color: #a7f3d0;
-      line-height: 1.45;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      padding: 0 4px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+    /* Bingkai Kapsul Ganda (Double Capsule Frame) untuk Layer Peta & Ringkasan Layer */
+    .double-frame-card {
+      position: relative;
+      background: #1b253d;
+      border: 2px solid #9aa4b2;
+      border-radius: 26px;
+      padding: 12px 10px 14px;
+      box-shadow: inset 0 0 0 2px #1b253d, inset 0 0 0 3.5px #64748b;
     }
 
-    .kpi-box {
-      background: rgba(11, 28, 22, 0.75);
-      border: 1px solid rgba(167, 243, 208, 0.14);
-      border-radius: 10px;
-      padding: 10px 8px;
+    .frame-heading {
       text-align: center;
-    }
-
-    .kpi-val {
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 800;
       color: #ffffff;
+      margin-bottom: 10px;
     }
 
-    .kpi-lbl {
-      font-size: 10.5px;
-      color: #a7f3d0;
-      margin-top: 2px;
+    .layer-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 8px;
     }
 
-    .bar-row {
-      margin-bottom: 9px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .bar-meta {
+    .layer-toggle-pill {
+      background: var(--pill-metal);
+      color: #ffffff;
+      border: 1.5px solid #d1d5db;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
       display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: #e2f8ec;
-      margin-bottom: 4px;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      transition: transform 0.14s, filter 0.18s, border-color 0.18s;
     }
 
-    .bar-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(11, 28, 22, 0.85);
-      overflow: hidden;
+    .layer-toggle-pill:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
     }
 
-    .bar-fill {
-      height: 100%;
+    .layer-toggle-pill.active-layer {
+      background: var(--pill-metal-active);
+      border-color: #ffffff;
+      box-shadow: 0 0 0 1.5px var(--lime-accent), 0 4px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .layer-toggle-pill.off-layer {
+      opacity: 0.55;
+      filter: grayscale(0.45);
+    }
+
+    /* Ringkasan Layer 2x2 Kapsul */
+    .summary-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px 8px;
+    }
+
+    .summary-pill-box {
+      background: linear-gradient(180deg, #5e6672 0%, #3d444f 50%, #2b3038 100%);
+      border: 1.5px solid #cbd5e1;
       border-radius: 999px;
-      background: linear-gradient(90deg, #84cc16, #38bdf8);
-      width: 0%;
-      transition: width 0.35s ease;
+      min-height: 44px;
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.38), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .summary-pill-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #bef264;
+      line-height: 1.1;
+    }
+
+    .summary-pill-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    /* Kartu Detail Fitur Terpilih di Bawah */
+    .detail-bottom-card {
+      background: #151e33;
+      border: 1.5px solid #64748b;
+      border-radius: 14px;
+      padding: 12px 12px 14px;
+      margin-top: auto;
+    }
+
+    .detail-bottom-title {
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
     }
 
     .feature-inspect {
-      font-size: 12.5px;
-      color: #d1fae5;
-      line-height: 1.55;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      line-height: 1.48;
+      text-align: center;
+    }
+
+    .feature-inspect.has-feature {
+      text-align: left;
     }
 
     .inspect-photo {
       width: 100%;
-      height: 145px;
+      height: 135px;
       object-fit: cover;
       border-radius: 8px;
       margin: 8px 0;
-      border: 1px solid rgba(167, 243, 208, 0.25);
+      border: 1px solid rgba(140, 198, 63, 0.35);
     }
 
     .popup-photo {
@@ -469,50 +621,54 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .inspect-table td {
-      padding: 4px 6px;
-      border-bottom: 1px solid rgba(167, 243, 208, 0.12);
+      padding: 4px 5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
       vertical-align: top;
     }
 
     .inspect-table td:first-child {
       color: #bef264;
-      font-weight: 600;
+      font-weight: 700;
       width: 42%;
     }
 
+    /* Sembunyikan kontrol overlay bawaan Leaflet agar rapi & tidak menumpuk dengan tombol kapsul */
+    .leaflet-control-layers-overlays {
+      display: none !important;
+    }
+
     .leaflet-control-layers {
-      background: rgba(15, 36, 29, 0.94) !important;
-      color: #f4fbf7 !important;
-      border: 1px solid rgba(181, 211, 68, 0.4) !important;
+      background: rgba(21, 30, 51, 0.92) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(140, 198, 63, 0.45) !important;
       border-radius: 10px !important;
-      padding: 8px 12px !important;
-      font-size: 13px !important;
-      line-height: 1.55 !important;
+      padding: 6px 10px !important;
+      font-size: 12px !important;
     }
 
     .legend-box {
-      background: rgba(255, 250, 252, 0.97);
-      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(236, 72, 153, 0.25);
+      border: 1px solid rgba(30, 41, 59, 0.25);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
-      max-height: 300px;
+      max-height: 250px;
       overflow-y: auto;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #14261f;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
     .legend-box h4 {
-      margin: 6px 0 5px;
-      font-size: 12px;
-      border-bottom: 1px solid #fbcfe8;
-      padding-bottom: 3px;
-      color: #831843;
+      margin: 5px 0 4px;
+      font-size: 11.5px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      color: #1a243b;
     }
 
     .legend-box h4:first-child {
@@ -527,22 +683,22 @@
     }
 
     .swatch-poly {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 2px;
       border: 1px solid rgba(0, 0, 0, 0.25);
       flex-shrink: 0;
     }
 
     .swatch-line {
-      width: 18px;
+      width: 17px;
       height: 0;
       flex-shrink: 0;
     }
 
     .swatch-point {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 999px;
       background: #0284c7;
       border: 2px solid #ffffff;
@@ -558,12 +714,12 @@
 
     .popup-table td {
       padding: 3px 6px;
-      border-bottom: 1px solid #fce7f3;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .popup-table td:first-child {
       font-weight: 600;
-      color: #9d174d;
+      color: #1a243b;
     }
 
     @media (max-width: 960px) {
@@ -593,7 +749,7 @@
       }
       .side-dashboard {
         border-left: none;
-        border-top: 1px solid rgba(181, 211, 68, 0.28);
+        border-top: 2px solid #2d3b5c;
         overflow-y: visible;
       }
     }
@@ -603,7 +759,7 @@
 
   <!-- Navigasi Atas -->
   <nav class="navbar">
-    <div class="brand" onclick="bukaView('home')">
+    <div class="brand" onclick="bukaView('map')">
       <div class="brand-logos">
         <img
           src="logo-kab.png"
@@ -628,15 +784,15 @@
     </div>
 
     <ul class="nav-links">
-      <li><button type="button" id="nav-home" class="pill-btn active" onclick="bukaView('home')">Beranda</button></li>
-      <li><button type="button" id="nav-map" class="pill-btn" onclick="bukaView('map')">Peta Interaktif</button></li>
+      <li><button type="button" id="nav-home" class="pill-btn" onclick="bukaView('home')">Beranda</button></li>
+      <li><button type="button" id="nav-map" class="pill-btn active" onclick="bukaView('map')">Peta Interaktif</button></li>
     </ul>
 
-    <button type="button" id="nav-cta" class="pill-btn" onclick="bukaView('map')">Buka Peta</button>
+    <button type="button" id="nav-cta" class="pill-btn" onclick="bukaView('home')">Beranda</button>
   </nav>
 
   <!-- Halaman 1: Katalog Beranda -->
-  <section id="home-view" class="catalog-hero">
+  <section id="home-view" class="catalog-hero hidden-view">
     <div class="hero-grid">
       <div>
         <h1 class="hero-title">Data Terpadu,<br />Tegalrejo Lebih Maju</h1>
@@ -693,79 +849,110 @@
     </div>
   </section>
 
-  <!-- Halaman 2: Dashboard Peta + Panel Samping -->
-  <section id="map-view" class="hidden-view">
+  <!-- Halaman 2: Peta Interaktif + Sidebar Kanan sesuai katalog-depan -->
+  <section id="map-view">
     <div class="map-stage">
       <div id="map"></div>
+
+      <!-- Tombol Basemap Kapsul di Kiri Atas Peta -->
+      <div class="basemap-capsule-box">
+        <svg class="stack-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 5L4 12L18 19L32 12L18 5Z" fill="#1e293b" stroke="#ffffff" stroke-width="1.4"/>
+          <path d="M4 18L18 25L32 18" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M4 18L18 25L32 18" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M4 24L18 31L32 24" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M4 24L18 31L32 24" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="basemap-btns">
+          <button type="button" id="btn-osm" class="basemap-pill active" onclick="gantiBasemap('osm')">
+            Open Street Map
+          </button>
+          <button type="button" id="btn-satelit" class="basemap-pill" onclick="gantiBasemap('satelit')">
+            Satelit (Google)
+          </button>
+        </div>
+      </div>
+
+      <!-- Panah Utara (N) di Kanan Atas Kanvas Peta -->
+      <div class="north-arrow-box" aria-hidden="true">
+        <span class="north-letter">N</span>
+        <svg width="24" height="36" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L21 32L12 25L3 32L12 2Z" fill="#111827" stroke="#ffffff" stroke-width="1.2"/>
+        </svg>
+      </div>
     </div>
 
+    <!-- Sidebar Kanan -->
     <aside class="side-dashboard">
-      <!-- Pencarian Multi-Layer -->
-      <div class="dash-card">
-        <div class="dash-card-title">
-          <span>Cari Fitur Layer</span>
-        </div>
-        <div class="search-group">
-          <input
-            type="text"
-            id="search-layer"
-            class="search-input"
-            placeholder="Cari JENIS, Nilai_Laha, KGTN_OBJEK..."
-          />
-          <button type="button" id="btn-reset-search" class="btn-reset-search">Reset</button>
+      <!-- Cari Data -->
+      <div class="search-top-wrap">
+        <div class="search-top-label">Cari Data</div>
+        <div class="search-pill-row">
+          <div class="search-pill-box">
+            <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+            </svg>
+            <input
+              type="text"
+              id="search-layer"
+              class="search-input-white"
+              placeholder="Cari JENIS, Nilai_Laha, KGTN_OBJEK..."
+            />
+          </div>
+          <button type="button" id="btn-reset-search" class="btn-reset-mini">Reset</button>
         </div>
         <div id="search-status" class="search-status">
-          Menyaring layer yang tercentang (PL: JENIS, Jalan: JENIS, ZNT: Nilai_Laha, Fasilitas: KGTN_OBJEK).
+          Klik tombol layer untuk menyalakan/mematikan atau ketik kata kunci pencarian.
         </div>
       </div>
 
-      <div class="dash-card">
-        <div class="dash-card-title">
-          <span>Ringkasan Layer</span>
-          <span style="font-size:10.5px; color:#a7f3d0; text-transform:none;">Tegalrejo</span>
+      <!-- Layer Peta (2x2 Tombol Kapsul) -->
+      <div class="double-frame-card">
+        <div class="frame-heading">Layer Peta</div>
+        <div class="layer-pill-grid">
+          <button type="button" id="pill-jalan" class="layer-toggle-pill active-layer" onclick="toggleLayerByKey('jalan')">
+            Jaringan Jalan
+          </button>
+          <button type="button" id="pill-znt" class="layer-toggle-pill active-layer" onclick="toggleLayerByKey('znt')">
+            Zona Nilai Tanah (ZNT)
+          </button>
+          <button type="button" id="pill-pl" class="layer-toggle-pill active-layer" onclick="toggleLayerByKey('pl')">
+            Penggunaan Lahan
+          </button>
+          <button type="button" id="pill-fasilitas" class="layer-toggle-pill active-layer" onclick="toggleLayerByKey('fasilitas')">
+            Fasilitas Umum
+          </button>
         </div>
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <div class="kpi-val" id="count-pl">-</div>
-            <div class="kpi-lbl">Poligon PL</div>
+      </div>
+
+      <!-- Ringkasan Layer (2x2 Kapsul) -->
+      <div class="double-frame-card">
+        <div class="frame-heading">Ringkasan Layer</div>
+        <div class="summary-pill-grid">
+          <div class="summary-pill-box">
+            <span class="summary-pill-val" id="count-jalan">-</span>
+            <span class="summary-pill-lbl">Ruas Jalan</span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="count-jalan">-</div>
-            <div class="kpi-lbl">Ruas Jalan</div>
+          <div class="summary-pill-box">
+            <span class="summary-pill-val" id="count-znt">-</span>
+            <span class="summary-pill-lbl">Zona ZNT</span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="count-znt">-</div>
-            <div class="kpi-lbl">Zona ZNT</div>
+          <div class="summary-pill-box">
+            <span class="summary-pill-val" id="count-pl">-</span>
+            <span class="summary-pill-lbl">Polygon PL</span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-val" id="count-fasilitas">0</div>
-            <div class="kpi-lbl">Fasilitas</div>
+          <div class="summary-pill-box">
+            <span class="summary-pill-val" id="count-fasilitas">0</span>
+            <span class="summary-pill-lbl">Fasilitas</span>
           </div>
         </div>
       </div>
 
-      <div class="dash-card">
-        <div class="dash-card-title">
-          <span>Sebaran Penggunaan Lahan</span>
-        </div>
-        <div id="chart-pl">
-          <p style="font-size:12px; color:#a7f3d0;">Memuat statistik penggunaan lahan...</p>
-        </div>
-      </div>
-
-      <div class="dash-card">
-        <div class="dash-card-title">
-          <span>Sebaran Nilai Lahan (ZNT)</span>
-        </div>
-        <div id="chart-znt">
-          <p style="font-size:12px; color:#a7f3d0;">Memuat statistik zona nilai tanah...</p>
-        </div>
-      </div>
-
-      <div class="dash-card">
-        <div class="dash-card-title">
-          <span>Detail Fitur Terpilih</span>
-        </div>
+      <!-- Detail Fitur Terpilih -->
+      <div class="detail-bottom-card">
+        <div class="detail-bottom-title">Detail Fitur Terpilih</div>
         <div id="feature-detail" class="feature-inspect">
           Klik salah satu poligon, garis jalan, atau titik fasilitas di peta untuk melihat rincian atribut dan fotonya di sini.
         </div>
@@ -775,7 +962,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map').setView([-7.4685, 110.2680], 14);
+    const map = L.map('map', { zoomControl: true }).setView([-7.4685, 110.2680], 14);
 
     // Pane khusus agar garis jalan & titik fasilitas lebih mudah diklik dan tidak tertindih poligon
     map.createPane('panePL');
@@ -805,6 +992,79 @@
     let layerZNT = null;
     let layerFasilitas = null;
 
+    // Status aktif tiap overlay
+    const overlayState = {
+      pl: true,
+      jalan: true,
+      znt: true,
+      fasilitas: true
+    };
+
+    const openStreetMap = L.tileLayer(
+      'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+      { maxZoom: 20, attribution: '&copy; Google' }
+    ).addTo(map);
+
+    const satelitGoogle = L.tileLayer(
+      'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+      { maxZoom: 20, attribution: '&copy; Google' }
+    );
+
+    function gantiBasemap(tipe) {
+      const btnOsm = document.getElementById('btn-osm');
+      const btnSat = document.getElementById('btn-satelit');
+
+      if (tipe === 'satelit') {
+        if (map.hasLayer(openStreetMap)) map.removeLayer(openStreetMap);
+        if (!map.hasLayer(satelitGoogle)) satelitGoogle.addTo(map);
+        btnSat.classList.add('active');
+        btnOsm.classList.remove('active');
+      } else {
+        if (map.hasLayer(satelitGoogle)) map.removeLayer(satelitGoogle);
+        if (!map.hasLayer(openStreetMap)) openStreetMap.addTo(map);
+        btnOsm.classList.add('active');
+        btnSat.classList.remove('active');
+      }
+    }
+
+    function syncLayerPillUI(key) {
+      const pill = document.getElementById('pill-' + key);
+      if (!pill) return;
+      if (overlayState[key]) {
+        pill.classList.add('active-layer');
+        pill.classList.remove('off-layer');
+      } else {
+        pill.classList.remove('active-layer');
+        pill.classList.add('off-layer');
+      }
+    }
+
+    function toggleLayerByKey(key) {
+      overlayState[key] = !overlayState[key];
+      syncLayerPillUI(key);
+
+      const mapRef = {
+        pl: layerPL,
+        jalan: layerJalan,
+        znt: layerZNT,
+        fasilitas: layerFasilitas
+      };
+
+      const targetLayer = mapRef[key];
+      if (targetLayer) {
+        if (overlayState[key]) {
+          targetLayer.addTo(map);
+        } else {
+          map.removeLayer(targetLayer);
+        }
+      }
+
+      const currentQ = document.getElementById('search-layer')?.value || '';
+      if (currentQ.trim() !== '') {
+        applySearchAcrossLayers(currentQ);
+      }
+    }
+
     function bukaView(tujuan) {
       const homeView = document.getElementById('home-view');
       const mapView = document.getElementById('map-view');
@@ -818,7 +1078,7 @@
         if (navHome) navHome.classList.remove('active');
         if (navMap) navMap.classList.add('active');
         if (navCta) {
-          navCta.textContent = '← Beranda';
+          navCta.textContent = 'Beranda';
           navCta.setAttribute('onclick', "bukaView('home')");
         }
 
@@ -835,42 +1095,11 @@
         if (navMap) navMap.classList.remove('active');
         if (navHome) navHome.classList.add('active');
         if (navCta) {
-          navCta.textContent = 'Buka Peta';
+          navCta.textContent = 'Peta Interaktif';
           navCta.setAttribute('onclick', "bukaView('map')");
         }
       }
       window.scrollTo(0, 0);
-    }
-
-    const openStreetMap = L.tileLayer(
-      'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
-      { maxZoom: 20, attribution: '&copy; Google' }
-    ).addTo(map);
-
-    const satelitGoogle = L.tileLayer(
-      'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
-      { maxZoom: 20, attribution: '&copy; Google' }
-    );
-
-    const layerControl = L.control.layers(
-      { 'OpenStreetMap': openStreetMap, 'Satelit (Google)': satelitGoogle },
-      {},
-      { collapsed: false }
-    ).addTo(map);
-
-    // Membaca langsung apakah overlay tertentu sedang tercentang di Layer Control
-    function isOverlayChecked(overlayLabel) {
-      const container = layerControl && layerControl._container;
-      if (!container) return true;
-      const labels = container.querySelectorAll('.leaflet-control-layers-overlays label');
-      for (let i = 0; i < labels.length; i++) {
-        const text = labels[i].textContent ? labels[i].textContent.trim() : '';
-        if (text.includes(overlayLabel)) {
-          const input = labels[i].querySelector('input[type="checkbox"]');
-          if (input) return Boolean(input.checked);
-        }
-      }
-      return true;
     }
 
     function getPropValue(props, keyName) {
@@ -939,6 +1168,7 @@
           rows += '<tr><td>' + key + '</td><td>' + val + '</td></tr>';
         }
       }
+      box.classList.add('has-feature');
       box.innerHTML = '<strong style="color:#bef264;">' + judul + '</strong>' +
         fotoHtml +
         '<table class="inspect-table">' + (rows || '<tr><td colspan="2">Tidak ada atribut</td></tr>') + '</table>';
@@ -972,49 +1202,18 @@
       });
     }
 
-    function renderBarDistribusi(containerId, features, propName, topN) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      if (!features || !features.length) {
-        el.innerHTML = '<p style="font-size:12px; color:#94a3b8;">Data tidak tersedia.</p>';
-        return;
-      }
-
-      const counts = {};
-      features.forEach(function (f) {
-        const raw = getPropValue(f.properties, propName);
-        const label = raw !== '' ? raw : 'Tidak Keterangan';
-        counts[label] = (counts[label] || 0) + 1;
-      });
-
-      const sorted = Object.entries(counts)
-        .sort(function (a, b) { return b[1] - a[1]; })
-        .slice(0, topN || 5);
-
-      const total = features.length;
-      el.innerHTML = sorted.map(function (item) {
-        const pct = Math.round((item[1] / total) * 100);
-        return '<div class="bar-row">' +
-          '<div class="bar-meta"><span>' + item[0] + '</span><span>' + item[1] + ' (' + pct + '%)</span></div>' +
-          '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
-        '</div>';
-      }).join('');
-    }
-
     function renderLayerPL(geojsonData, options = {}) {
-      const { updateControl = false, setInitialBounds = false, forceShow = false } = options;
+      const { setInitialBounds = false, forceShow = false } = options;
       const featsPL = Array.isArray(geojsonData.features) ? geojsonData.features : [];
-      const shouldShow = forceShow ? true : isOverlayChecked('Penggunaan Lahan');
+      const shouldShow = forceShow ? true : overlayState.pl;
 
       if (layerPL) {
-        if (updateControl) layerControl.removeLayer(layerPL);
         map.removeLayer(layerPL);
         layerPL = null;
       }
 
       const countEl = document.getElementById('count-pl');
       if (countEl) countEl.textContent = featsPL.length;
-      renderBarDistribusi('chart-pl', featsPL, 'JENIS', 5);
 
       layerPL = L.geoJSON(
         { type: 'FeatureCollection', features: featsPL },
@@ -1039,10 +1238,6 @@
         layerPL.addTo(map);
       }
 
-      if (updateControl) {
-        layerControl.addOverlay(layerPL, 'Penggunaan Lahan');
-      }
-
       if (featsPL.length > 0 && layerPL.getBounds().isValid() && setInitialBounds) {
         layerPLBounds = layerPL.getBounds();
         if (!document.getElementById('map-view').classList.contains('hidden-view')) {
@@ -1053,12 +1248,11 @@
     }
 
     function renderLayerJalan(geojsonData, options = {}) {
-      const { updateControl = false, forceShow = false } = options;
+      const { forceShow = false } = options;
       const featsJalan = Array.isArray(geojsonData.features) ? geojsonData.features : [];
-      const shouldShow = forceShow ? true : isOverlayChecked('Jaringan Jalan');
+      const shouldShow = forceShow ? true : overlayState.jalan;
 
       if (layerJalan) {
-        if (updateControl) layerControl.removeLayer(layerJalan);
         map.removeLayer(layerJalan);
         layerJalan = null;
       }
@@ -1081,26 +1275,20 @@
       if (shouldShow) {
         layerJalan.addTo(map);
       }
-
-      if (updateControl) {
-        layerControl.addOverlay(layerJalan, 'Jaringan Jalan');
-      }
     }
 
     function renderLayerZNT(geojsonData, options = {}) {
-      const { updateControl = false, forceShow = false } = options;
+      const { forceShow = false } = options;
       const featsZNT = Array.isArray(geojsonData.features) ? geojsonData.features : [];
-      const shouldShow = forceShow ? true : isOverlayChecked('Zona Nilai Tanah (ZNT)');
+      const shouldShow = forceShow ? true : overlayState.znt;
 
       if (layerZNT) {
-        if (updateControl) layerControl.removeLayer(layerZNT);
         map.removeLayer(layerZNT);
         layerZNT = null;
       }
 
       const zntEl = document.getElementById('count-znt');
       if (zntEl) zntEl.textContent = featsZNT.length;
-      renderBarDistribusi('chart-znt', featsZNT, 'Nilai_Laha', 5);
 
       layerZNT = L.geoJSON(
         { type: 'FeatureCollection', features: featsZNT },
@@ -1125,19 +1313,14 @@
       if (shouldShow) {
         layerZNT.addTo(map);
       }
-
-      if (updateControl) {
-        layerControl.addOverlay(layerZNT, 'Zona Nilai Tanah (ZNT)');
-      }
     }
 
     function renderLayerFasilitas(geojsonData, options = {}) {
-      const { updateControl = false, forceShow = false } = options;
+      const { forceShow = false } = options;
       const featsFas = Array.isArray(geojsonData.features) ? geojsonData.features : [];
-      const shouldShow = forceShow ? true : isOverlayChecked('Persebaran Fasilitas Umum');
+      const shouldShow = forceShow ? true : overlayState.fasilitas;
 
       if (layerFasilitas) {
-        if (updateControl) layerControl.removeLayer(layerFasilitas);
         map.removeLayer(layerFasilitas);
         layerFasilitas = null;
       }
@@ -1170,22 +1353,12 @@
       if (shouldShow) {
         layerFasilitas.addTo(map);
       }
-
-      if (updateControl) {
-        layerControl.addOverlay(layerFasilitas, 'Persebaran Fasilitas Umum');
-      }
     }
 
     function applySearchAcrossLayers(keyword) {
       const statusEl = document.getElementById('search-status');
       const q = String(keyword || '').trim().toLowerCase();
 
-      const plChecked = isOverlayChecked('Penggunaan Lahan');
-      const jalanChecked = isOverlayChecked('Jaringan Jalan');
-      const zntChecked = isOverlayChecked('Zona Nilai Tanah (ZNT)');
-      const fasChecked = isOverlayChecked('Persebaran Fasilitas Umum');
-
-      // Jika kosong, kembalikan tiap layer ke data utuhnya sesuai centang aktifnya
       if (!q) {
         if (rawDataPL) renderLayerPL(rawDataPL);
         if (rawDataJalan) renderLayerJalan(rawDataJalan);
@@ -1196,7 +1369,7 @@
           map.fitBounds(layerPLBounds);
         }
         if (statusEl) {
-          statusEl.textContent = 'Menyaring layer yang tercentang (PL: JENIS, Jalan: JENIS, ZNT: Nilai_Laha, Fasilitas: KGTN_OBJEK).';
+          statusEl.textContent = 'Klik tombol layer untuk menyalakan/mematikan atau ketik kata kunci pencarian.';
         }
         return;
       }
@@ -1204,8 +1377,7 @@
       const summary = [];
       const matchedBounds = [];
 
-      // 1. PL -> kolom JENIS (hanya jika tercentang)
-      if (rawDataPL && plChecked) {
+      if (rawDataPL && overlayState.pl) {
         const filteredPL = (rawDataPL.features || []).filter(function (f) {
           return getPropValue(f.properties, 'JENIS').toLowerCase().includes(q);
         });
@@ -1216,8 +1388,7 @@
         }
       }
 
-      // 2. Jalan -> kolom JENIS (hanya jika tercentang)
-      if (rawDataJalan && jalanChecked) {
+      if (rawDataJalan && overlayState.jalan) {
         const filteredJalan = (rawDataJalan.features || []).filter(function (f) {
           return getPropValue(f.properties, 'JENIS').toLowerCase().includes(q);
         });
@@ -1228,8 +1399,7 @@
         }
       }
 
-      // 3. ZNT -> kolom Nilai_Laha (hanya jika tercentang)
-      if (rawDataZNT && zntChecked) {
+      if (rawDataZNT && overlayState.znt) {
         const filteredZNT = (rawDataZNT.features || []).filter(function (f) {
           return getPropValue(f.properties, 'Nilai_Laha').toLowerCase().includes(q);
         });
@@ -1240,8 +1410,7 @@
         }
       }
 
-      // 4. Persebaran Fasilitas Umum -> kolom KGTN_OBJEK (hanya jika tercentang)
-      if (rawDataFasilitas && fasChecked) {
+      if (rawDataFasilitas && overlayState.fasilitas) {
         const filteredFas = (rawDataFasilitas.features || []).filter(function (f) {
           return getPropValue(f.properties, 'KGTN_OBJEK').toLowerCase().includes(q);
         });
@@ -1265,7 +1434,7 @@
       if (statusEl) {
         statusEl.textContent = summary.length > 0
           ? `Kata kunci "${keyword.trim()}" -> ${summary.join(' | ')}`
-          : 'Centang minimal satu layer di peta untuk menyaring data.';
+          : 'Aktifkan minimal satu layer di panel kanan untuk menyaring data.';
       }
     }
 
@@ -1291,7 +1460,7 @@
       })
       .then(function (dataPL) {
         rawDataPL = dataPL;
-        renderLayerPL(dataPL, { updateControl: true, setInitialBounds: true, forceShow: true });
+        renderLayerPL(dataPL, { setInitialBounds: true, forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
@@ -1302,7 +1471,7 @@
       })
       .then(function (dataJalan) {
         rawDataJalan = dataJalan;
-        renderLayerJalan(dataJalan, { updateControl: true, forceShow: true });
+        renderLayerJalan(dataJalan, { forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
@@ -1313,7 +1482,7 @@
       })
       .then(function (dataZNT) {
         rawDataZNT = dataZNT;
-        renderLayerZNT(dataZNT, { updateControl: true, forceShow: true });
+        renderLayerZNT(dataZNT, { forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
@@ -1324,7 +1493,7 @@
       })
       .then(function (dataFasilitas) {
         rawDataFasilitas = dataFasilitas;
-        renderLayerFasilitas(dataFasilitas, { updateControl: true, forceShow: true });
+        renderLayerFasilitas(dataFasilitas, { forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
