@@ -22,7 +22,6 @@
       --navy-bar: #1a243b;
       --navy-panel: #192238;
       --lime-accent: #8cc63f;
-      --lime-bright: #a3d94b;
       --pill-metal: linear-gradient(180deg, #b8bfc9 0%, #8e96a3 48%, #5e6672 52%, #474e59 100%);
       --pill-metal-active: linear-gradient(180deg, #dce3ec 0%, #aeb7c4 48%, #737d8c 52%, #596270 100%);
     }
@@ -39,7 +38,7 @@
       display: none !important;
     }
 
-    /* Navbar Atas sesuai desain katalog-depan */
+    /* Navbar Atas */
     .navbar {
       position: sticky;
       top: 0;
@@ -138,7 +137,7 @@
       transform: translateY(-1px);
     }
 
-    /* Halaman 1: Katalog Beranda (opsional jika ingin tetap dipakai) */
+    /* Halaman 1: Katalog Beranda */
     .catalog-hero {
       min-height: calc(100vh - 70px);
       padding: 28px 5% 24px;
@@ -296,7 +295,7 @@
       margin-top: 2px;
     }
 
-    /* Halaman 2: Layout Peta + Sidebar Kanan sesuai katalog-depan */
+    /* Halaman 2: Layout Peta + Sidebar Kanan */
     #map-view {
       height: calc(100vh - 70px);
       width: 100%;
@@ -394,7 +393,7 @@
       text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
     }
 
-    /* Sidebar Kanan sesuai katalog-depan */
+    /* Sidebar Kanan */
     .side-dashboard {
       background: #1b253d;
       border-left: 2px solid #2d3b5c;
@@ -476,7 +475,7 @@
       padding: 0 4px;
     }
 
-    /* Bingkai Kapsul Ganda (Double Capsule Frame) untuk Layer Peta & Ringkasan Layer */
+    /* Bingkai Kapsul Ganda untuk Layer Peta & Ringkasan Layer */
     .double-frame-card {
       position: relative;
       background: #1b253d;
@@ -634,20 +633,6 @@
       color: #bef264;
       font-weight: 700;
       width: 42%;
-    }
-
-    /* Sembunyikan kontrol overlay bawaan Leaflet agar rapi & tidak menumpuk dengan tombol kapsul */
-    .leaflet-control-layers-overlays {
-      display: none !important;
-    }
-
-    .leaflet-control-layers {
-      background: rgba(21, 30, 51, 0.92) !important;
-      color: #f8fafc !important;
-      border: 1px solid rgba(140, 198, 63, 0.45) !important;
-      border-radius: 10px !important;
-      padding: 6px 10px !important;
-      font-size: 12px !important;
     }
 
     .legend-box {
@@ -849,7 +834,7 @@
     </div>
   </section>
 
-  <!-- Halaman 2: Peta Interaktif + Sidebar Kanan sesuai katalog-depan -->
+  <!-- Halaman 2: Peta Interaktif + Sidebar Kanan -->
   <section id="map-view">
     <div class="map-stage">
       <div id="map"></div>
@@ -1147,6 +1132,52 @@
       return '#9d174d';
     }
 
+    // Warna titik Fasilitas Umum dibedakan per kategori
+    function getWarnaFasilitas(feature) {
+      const props = feature && feature.properties ? feature.properties : {};
+      const teks = [
+        getPropValue(props, 'KGTN_OBJEK'),
+        getPropValue(props, 'JENIS'),
+        getPropValue(props, 'KETERANGAN'),
+        getPropValue(props, 'NAMA')
+      ].join(' ').toLowerCase();
+
+      if (
+        teks.includes('sd') || teks.includes('smp') || teks.includes('sma') ||
+        teks.includes('smk') || teks.includes('tk') || teks.includes('paud') ||
+        teks.includes('sekolah') || teks.includes('madrasah') || teks.includes('pendidikan')
+      ) {
+        return '#eab308'; // Pendidikan
+      }
+      if (
+        teks.includes('puskesmas') || teks.includes('pustu') || teks.includes('poskesdes') ||
+        teks.includes('posyandu') || teks.includes('klinik') || teks.includes('rumah sakit') ||
+        teks.includes('kesehatan') || teks.includes('bidan')
+      ) {
+        return '#ef4444'; // Kesehatan
+      }
+      if (
+        teks.includes('masjid') || teks.includes('mushola') || teks.includes('musala') ||
+        teks.includes('gereja') || teks.includes('pura') || teks.includes('wihara') ||
+        teks.includes('ibadah')
+      ) {
+        return '#10b981'; // Peribadatan
+      }
+      if (
+        teks.includes('desa') || teks.includes('kelurahan') || teks.includes('kecamatan') ||
+        teks.includes('kantor') || teks.includes('balai')
+      ) {
+        return '#8b5cf6'; // Pemerintahan / Balai
+      }
+      if (
+        teks.includes('pasar') || teks.includes('koperasi') || teks.includes('toko') ||
+        teks.includes('ekonomi')
+      ) {
+        return '#f97316'; // Ekonomi / Pasar
+      }
+      return '#0284c7'; // Fasilitas Lainnya
+    }
+
     function getFotoUrl(props) {
       if (!props) return '';
       const raw = props.foto || props.FOTO || props.gambar || props.GAMBAR || '';
@@ -1335,12 +1366,12 @@
           pointToLayer: function (feature, latlng) {
             return L.circleMarker(latlng, {
               pane: 'paneFasilitas',
-              radius: 7,
-              fillColor: '#0284c7',
+              radius: 7.5,
+              fillColor: getWarnaFasilitas(feature),
               color: '#ffffff',
               weight: 2,
               opacity: 1,
-              fillOpacity: 0.95
+              fillOpacity: 0.96
             });
           },
           onEachFeature: function (feature, layer) {
@@ -1502,7 +1533,12 @@
       const div = L.DomUtil.create('div', 'legend-box');
       div.innerHTML =
         '<h4>Persebaran Fasilitas Umum</h4>' +
-        '<div class="legend-item"><span class="swatch-point"></span>Titik Fasilitas</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#eab308;box-shadow:0 0 0 1px #a16207;"></span>Pendidikan</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#ef4444;box-shadow:0 0 0 1px #b91c1c;"></span>Kesehatan</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#10b981;box-shadow:0 0 0 1px #047857;"></span>Peribadatan</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#8b5cf6;box-shadow:0 0 0 1px #6d28d9;"></span>Pemerintahan / Balai</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#f97316;box-shadow:0 0 0 1px #c2410c;"></span>Ekonomi / Pasar</div>' +
+        '<div class="legend-item"><span class="swatch-point" style="background:#0284c7;box-shadow:0 0 0 1px #0369a1;"></span>Fasilitas Lainnya</div>' +
         '<h4>Zona Nilai Tanah (ZNT)</h4>' +
         '<div class="legend-item"><span class="swatch-poly" style="background:#fde047;"></span>100.000 - 200.000</div>' +
         '<div class="legend-item"><span class="swatch-poly" style="background:#f59e0b;"></span>200.000 - 500.000</div>' +
