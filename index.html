@@ -605,6 +605,27 @@
       line-height: 1.15;
     }
 
+    .opacity-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    .opacity-val-badge {
+      font-weight: 800;
+      color: #bef264;
+    }
+
+    .opacity-slider {
+      width: 100%;
+      accent-color: var(--lime-accent);
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
     .measure-readout-box {
       background: #121a2d;
       border: 1px solid #64748b;
@@ -1097,6 +1118,37 @@
         </div>
       </div>
 
+      <!-- Transparansi Peta -->
+      <div class="double-frame-card">
+        <div class="frame-heading">Transparansi Peta</div>
+        <select id="opacity-layer-select" class="tool-select" aria-label="Pilih layer untuk diatur transparansinya">
+          <option value="all">Semua Layer Spasial</option>
+          <option value="pl">Penggunaan Lahan</option>
+          <option value="persil">Persil Tegalrejo</option>
+          <option value="znt">Zona Nilai Tanah (ZNT)</option>
+          <option value="jalan">Jaringan Jalan</option>
+          <option value="batas">Batas Administrasi</option>
+        </select>
+        <div class="opacity-header-row">
+          <span>Tingkat Opasitas:</span>
+          <span id="opacity-value-label" class="opacity-val-badge">75%</span>
+        </div>
+        <input
+          type="range"
+          id="opacity-slider"
+          class="opacity-slider"
+          min="0"
+          max="100"
+          value="75"
+          aria-label="Atur tingkat opasitas layer"
+        />
+        <div class="tool-btn-row">
+          <button type="button" id="btn-reset-opacity" class="tool-btn" style="grid-column: span 2;">
+            Reset Transparansi (75%)
+          </button>
+        </div>
+      </div>
+
       <!-- Ringkasan Layer -->
       <div class="double-frame-card">
         <div class="frame-heading">Ringkasan Layer</div>
@@ -1366,6 +1418,14 @@
       batas: true
     };
 
+    const layerOpacityMap = {
+      pl: 0.75,
+      persil: 0.75,
+      znt: 0.75,
+      jalan: 0.75,
+      batas: 0.75
+    };
+
     const openStreetMap = L.tileLayer(
       'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
       { maxZoom: 20, attribution: '&copy; Google' }
@@ -1387,6 +1447,98 @@
         layerFasilitas.bringToFront();
       }
     }
+
+    function terapkanTransparansiKeLayer(key, opacityRatio) {
+      const clamped = Math.max(0, Math.min(1, Number(opacityRatio)));
+      layerOpacityMap[key] = clamped;
+
+      if (key === 'pl' && layerPL) {
+        layerPL.setStyle(function (feature) {
+          return {
+            fillColor: getWarnaPL(getPropValue(feature.properties, 'JENIS')),
+            color: '#1e293b',
+            weight: 1.0,
+            opacity: clamped,
+            fillOpacity: clamped * 0.9
+          };
+        });
+      } else if (key === 'persil' && layerPersil) {
+        layerPersil.setStyle(function (feature) {
+          const base = getStylePersil(feature);
+          return {
+            ...base,
+            opacity: clamped,
+            fillOpacity: clamped * 0.75
+          };
+        });
+      } else if (key === 'znt' && layerZNT) {
+        layerZNT.setStyle(function (feature) {
+          const nilai = getNilaiZNTProp(feature.properties);
+          return {
+            fillColor: getWarnaZNT(nilai),
+            color: '#831843',
+            weight: 2.0,
+            opacity: clamped,
+            fillOpacity: clamped * 0.85
+          };
+        });
+      } else if (key === 'jalan' && layerJalan) {
+        layerJalan.setStyle(function (feature) {
+          const base = getStyleJalan(feature);
+          return {
+            ...base,
+            opacity: clamped
+          };
+        });
+      } else if (key === 'batas' && layerBatas) {
+        layerBatas.setStyle(function () {
+          return {
+            color: '#dc2626',
+            weight: 4,
+            opacity: clamped,
+            dashArray: '10 6',
+            fillColor: '#fca5a5',
+            fillOpacity: clamped * 0.12
+          };
+        });
+      }
+      rapikanUrutanLapisanAtas();
+    }
+
+    function updateTransparansiPilihan(pilihan, persen) {
+      const ratio = Number(persen) / 100;
+      const badge = document.getElementById('opacity-value-label');
+      if (badge) badge.textContent = Math.round(Number(persen)) + '%';
+
+      if (pilihan === 'all') {
+        ['pl', 'persil', 'znt', 'jalan', 'batas'].forEach(function (k) {
+          terapkanTransparansiKeLayer(k, ratio);
+        });
+      } else {
+        terapkanTransparansiKeLayer(pilihan, ratio);
+      }
+    }
+
+    document.getElementById('opacity-slider')?.addEventListener('input', function (e) {
+      const pilihan = document.getElementById('opacity-layer-select')?.value || 'all';
+      updateTransparansiPilihan(pilihan, e.target.value);
+    });
+
+    document.getElementById('opacity-layer-select')?.addEventListener('change', function (e) {
+      const val = e.target.value;
+      const slider = document.getElementById('opacity-slider');
+      const badge = document.getElementById('opacity-value-label');
+      const targetPct = val === 'all' ? 75 : Math.round((layerOpacityMap[val] ?? 0.75) * 100);
+      if (slider) slider.value = String(targetPct);
+      if (badge) badge.textContent = targetPct + '%';
+    });
+
+    document.getElementById('btn-reset-opacity')?.addEventListener('click', function () {
+      const pilihan = document.getElementById('opacity-layer-select')?.value || 'all';
+      const slider = document.getElementById('opacity-slider');
+      if (slider) slider.value = '75';
+      updateTransparansiPilihan(pilihan, 75);
+    });
 
     function fokusKeLayer(key) {
       const ref = {
@@ -1953,6 +2105,8 @@
       const countEl = document.getElementById('count-pl');
       if (countEl) countEl.textContent = featsPL.length;
 
+      const opPL = layerOpacityMap.pl ?? 0.75;
+
       layerPL = L.geoJSON(
         rawDataPL,
         {
@@ -1963,7 +2117,8 @@
               fillColor: getWarnaPL(getPropValue(feature.properties, 'JENIS')),
               color: '#1e293b',
               weight: 1.0,
-              fillOpacity: 0.72
+              opacity: opPL,
+              fillOpacity: opPL * 0.9
             };
           },
           onEachFeature: function (feature, layer) {
@@ -2004,11 +2159,20 @@
       const persilEl = document.getElementById('count-persil');
       if (persilEl) persilEl.textContent = featsPersil.length;
 
+      const opPersil = layerOpacityMap.persil ?? 0.75;
+
       layerPersil = L.geoJSON(
         rawDataPersil,
         {
           pane: 'panePersil',
-          style: getStylePersil,
+          style: function (feature) {
+            const base = getStylePersil(feature);
+            return {
+              ...base,
+              opacity: opPersil,
+              fillOpacity: opPersil * 0.75
+            };
+          },
           onEachFeature: function (feature, layer) {
             const nopVal = getPropValue(feature.properties, 'nop');
             const judulPersil = nopVal ? 'Persil Tegalrejo — ' + nopVal : 'Persil Tegalrejo';
@@ -2041,11 +2205,19 @@
       const jalanEl = document.getElementById('count-jalan');
       if (jalanEl) jalanEl.textContent = featsJalan.length;
 
+      const opJalan = layerOpacityMap.jalan ?? 0.75;
+
       layerJalan = L.geoJSON(
         rawDataJalan,
         {
           pane: 'paneJalan',
-          style: getStyleJalan,
+          style: function (feature) {
+            const base = getStyleJalan(feature);
+            return {
+              ...base,
+              opacity: opJalan
+            };
+          },
           onEachFeature: function (feature, layer) {
             const jenisJln = getPropValue(feature.properties, 'JENIS') || 'Jaringan Jalan';
             buatPopup(feature, layer, 'Jaringan Jalan — ' + jenisJln);
@@ -2077,6 +2249,8 @@
       const zntEl = document.getElementById('count-znt');
       if (zntEl) zntEl.textContent = featsZNT.length;
 
+      const opZNT = layerOpacityMap.znt ?? 0.75;
+
       layerZNT = L.geoJSON(
         rawDataZNT,
         {
@@ -2088,7 +2262,8 @@
               fillColor: getWarnaZNT(nilai),
               color: '#831843',
               weight: 2.0,
-              fillOpacity: 0.68
+              opacity: opZNT,
+              fillOpacity: opZNT * 0.85
             };
           },
           onEachFeature: function (feature, layer) {
@@ -2122,6 +2297,8 @@
       const batasEl = document.getElementById('count-batas');
       if (batasEl) batasEl.textContent = featsBatas.length;
 
+      const opBatas = layerOpacityMap.batas ?? 0.75;
+
       layerBatas = L.geoJSON(
         rawDataBatas,
         {
@@ -2131,10 +2308,10 @@
               pane: 'paneBatas',
               color: '#dc2626',
               weight: 4,
-              opacity: 1,
+              opacity: opBatas,
               dashArray: '10 6',
               fillColor: '#fca5a5',
-              fillOpacity: 0.08
+              fillOpacity: opBatas * 0.12
             };
           },
           onEachFeature: function (feature, layer) {
