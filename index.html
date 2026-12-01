@@ -543,6 +543,29 @@
       filter: grayscale(0.45);
     }
 
+    .focus-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .focus-mini-btn {
+      background: #121a2d;
+      color: #bef264;
+      border: 1px solid #64748b;
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .focus-mini-btn:hover {
+      border-color: var(--lime-accent);
+      background: #18233c;
+    }
+
     .summary-pill-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1033,6 +1056,10 @@
             Toponim & Fasilitas
           </button>
         </div>
+        <div class="focus-row">
+          <button type="button" class="focus-mini-btn" onclick="fokusKeLayer('znt')">Fokus ke ZNT</button>
+          <button type="button" class="focus-mini-btn" onclick="fokusKeLayer('batas')">Fokus ke Batas Admin</button>
+        </div>
       </div>
 
       <!-- Ringkasan Layer -->
@@ -1145,23 +1172,23 @@
     map.createPane('panePL');
     map.getPane('panePL').style.zIndex = 405;
 
-    map.createPane('paneZNT');
-    map.getPane('paneZNT').style.zIndex = 418;
-
     map.createPane('panePersil');
-    map.getPane('panePersil').style.zIndex = 424;
+    map.getPane('panePersil').style.zIndex = 415;
+
+    map.createPane('paneZNT');
+    map.getPane('paneZNT').style.zIndex = 432;
 
     map.createPane('paneJalan');
-    map.getPane('paneJalan').style.zIndex = 430;
+    map.getPane('paneJalan').style.zIndex = 438;
 
     map.createPane('paneBatas');
-    map.getPane('paneBatas').style.zIndex = 435;
+    map.getPane('paneBatas').style.zIndex = 446;
 
     map.createPane('paneFasilitas');
-    map.getPane('paneFasilitas').style.zIndex = 442;
+    map.getPane('paneFasilitas').style.zIndex = 452;
 
     map.createPane('paneDigitasi');
-    map.getPane('paneDigitasi').style.zIndex = 450;
+    map.getPane('paneDigitasi').style.zIndex = 460;
 
     let sudahFitBounds = false;
     let layerPLBounds = null;
@@ -1212,6 +1239,43 @@
       { maxZoom: 20, attribution: '&copy; Google' }
     );
 
+    function rapikanUrutanLapisanAtas() {
+      if (layerZNT && overlayState.znt && map.hasLayer(layerZNT)) {
+        layerZNT.bringToFront();
+      }
+      if (layerBatas && overlayState.batas && map.hasLayer(layerBatas)) {
+        layerBatas.bringToFront();
+      }
+      if (layerFasilitas && overlayState.fasilitas && map.hasLayer(layerFasilitas)) {
+        layerFasilitas.bringToFront();
+      }
+    }
+
+    function fokusKeLayer(key) {
+      const ref = {
+        znt: { layer: layerZNT, stateKey: 'znt', nama: 'Zona Nilai Tanah (ZNT)' },
+        batas: { layer: layerBatas, stateKey: 'batas', nama: 'Batas Administrasi' }
+      }[key];
+
+      const statusEl = document.getElementById('search-status');
+      if (!ref) return;
+
+      overlayState[ref.stateKey] = true;
+      syncLayerPillUI(ref.stateKey);
+
+      if (ref.layer && !map.hasLayer(ref.layer)) {
+        ref.layer.addTo(map);
+      }
+      rapikanUrutanLapisanAtas();
+
+      if (ref.layer && typeof ref.layer.getBounds === 'function' && ref.layer.getBounds().isValid()) {
+        map.fitBounds(ref.layer.getBounds(), { padding: [28, 28], maxZoom: 16 });
+        if (statusEl) statusEl.textContent = `Diarahkan ke layer ${ref.nama}.`;
+      } else {
+        if (statusEl) statusEl.textContent = `Data geometri ${ref.nama} belum memiliki batas yang valid.`;
+      }
+    }
+
     function gantiBasemap(tipe) {
       const btnOsm = document.getElementById('btn-osm');
       const btnSat = document.getElementById('btn-satelit');
@@ -1227,6 +1291,7 @@
         btnOsm.classList.add('active');
         btnSat.classList.remove('active');
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function syncLayerPillUI(key) {
@@ -1262,6 +1327,7 @@
           map.removeLayer(targetLayer);
         }
       }
+      rapikanUrutanLapisanAtas();
 
       const currentQ = document.getElementById('search-layer')?.value || '';
       if (currentQ.trim() !== '') {
@@ -1292,6 +1358,7 @@
             map.fitBounds(layerPLBounds);
             sudahFitBounds = true;
           }
+          rapikanUrutanLapisanAtas();
         }, 120);
       } else {
         mapView.classList.add('hidden-view');
@@ -1728,6 +1795,7 @@
           sudahFitBounds = true;
         }
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function renderLayerPersil(geojsonData, options = {}) {
@@ -1771,6 +1839,7 @@
       if (shouldShow) {
         layerPersil.addTo(map);
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function renderLayerJalan(geojsonData, options = {}) {
@@ -1805,6 +1874,7 @@
       if (shouldShow) {
         layerJalan.addTo(map);
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function renderLayerZNT(geojsonData, options = {}) {
@@ -1833,9 +1903,9 @@
             return {
               pane: 'paneZNT',
               fillColor: getWarnaZNT(nilai),
-              color: '#be185d',
-              weight: 1.6,
-              fillOpacity: 0.78
+              color: '#831843',
+              weight: 2.0,
+              fillOpacity: 0.68
             };
           },
           onEachFeature: function (feature, layer) {
@@ -1846,7 +1916,9 @@
 
       if (shouldShow) {
         layerZNT.addTo(map);
+        layerZNT.bringToFront();
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function renderLayerBatas(geojsonData, options = {}) {
@@ -1873,12 +1945,12 @@
           style: function () {
             return {
               pane: 'paneBatas',
-              color: '#111827',
-              weight: 3.2,
-              opacity: 0.95,
-              dashArray: '9 5',
-              fillColor: 'transparent',
-              fillOpacity: 0
+              color: '#dc2626',
+              weight: 4,
+              opacity: 1,
+              dashArray: '10 6',
+              fillColor: '#fca5a5',
+              fillOpacity: 0.08
             };
           },
           onEachFeature: function (feature, layer) {
@@ -1890,7 +1962,9 @@
 
       if (shouldShow) {
         layerBatas.addTo(map);
+        layerBatas.bringToFront();
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function renderLayerFasilitas(geojsonData, options = {}) {
@@ -1936,6 +2010,7 @@
       if (shouldShow) {
         layerFasilitas.addTo(map);
       }
+      rapikanUrutanLapisanAtas();
     }
 
     function applySearchAcrossLayers(keyword) {
@@ -2392,7 +2467,7 @@
         if (statusEl) statusEl.textContent = 'Mode digitasi titik: klik lokasi toponim/fasilitas di peta.';
       } else if (kategori === 'jalan' || kategori === 'batas') {
         activeDrawHandler = new L.Draw.Polyline(map, {
-          shapeOptions: { color: kategori === 'batas' ? '#111827' : '#7e22ce', weight: 3.5 }
+          shapeOptions: { color: kategori === 'batas' ? '#dc2626' : '#7e22ce', weight: 3.5 }
         });
         if (statusEl) statusEl.textContent = 'Mode digitasi garis: klik titik-titik, klik ganda untuk selesai.';
       } else {
@@ -2547,86 +2622,73 @@
       el.textContent = loadNotes.length > 0 ? loadNotes.join(' | ') : 'Semua layer GeoJSON siap.';
     }
 
-    fetchGeoJSONWithFallback(['pl_tegalrejo.geojson', 'PL_Tegalrejo.geojson'])
-      .then(function (res) {
+    Promise.allSettled([
+      fetchGeoJSONWithFallback(['pl_tegalrejo.geojson', 'PL_Tegalrejo.geojson']).then(function (res) {
         renderLayerPL(res.data, { setInitialBounds: true, forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('PL gagal');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      }),
 
-    fetchGeoJSONWithFallback([
-      'persil_tegalrejo.geojson',
-      'persil_tegalrejo.geojson.json',
-      'Persil_Tegalrejo.geojson',
-      'persil.geojson',
-      'PERSIL.geojson'
-    ])
-      .then(function (res) {
+      fetchGeoJSONWithFallback([
+        'persil_tegalrejo.geojson',
+        'persil_tegalrejo.geojson.json',
+        'Persil_Tegalrejo.geojson',
+        'persil.geojson',
+        'PERSIL.geojson'
+      ]).then(function (res) {
         renderLayerPersil(res.data, { forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('Persil belum ketemu');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      }),
 
-    fetchGeoJSONWithFallback([
-      'jalan_tegalrejo.geojson',
-      'jalan_tegalrejo.geonjson',
-      'jalan_tegalrejo.geonjson.json',
-      'Jalan_Tegalrejo.geojson'
-    ])
-      .then(function (res) {
+      fetchGeoJSONWithFallback([
+        'jalan_tegalrejo.geojson',
+        'jalan_tegalrejo.geonjson',
+        'jalan_tegalrejo.geonjson.json',
+        'Jalan_Tegalrejo.geojson'
+      ]).then(function (res) {
         renderLayerJalan(res.data, { forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('Jalan gagal');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      }),
 
-    fetchGeoJSONWithFallback(['ZNTF.json', 'ZNTF.geojson', 'ZNTF', 'znt_tegalrejo.geojson'])
-      .then(function (res) {
+      fetchGeoJSONWithFallback(['ZNTF.json', 'ZNTF.geojson', 'ZNTF', 'znt_tegalrejo.geojson']).then(function (res) {
         renderLayerZNT(res.data, { forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('ZNT gagal');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      }),
 
-    fetchGeoJSONWithFallback([
-      'batas-tegalrejo.geojson',
-      'Batas-Tegalrejo.geojson',
-      'batas_tegalrejo.geojson',
-      'batas-tegalrejo.geojson.json'
-    ])
-      .then(function (res) {
+      fetchGeoJSONWithFallback([
+        'batas-tegalrejo.geojson',
+        'Batas-Tegalrejo.geojson',
+        'batas_tegalrejo.geojson',
+        'batas-tegalrejo.geojson.json'
+      ]).then(function (res) {
         renderLayerBatas(res.data, { forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('Batas admin belum ketemu');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      }),
 
-    fetchGeoJSONWithFallback([
-      'fasilitas_umum.geojson',
-      'fasilitas_umum.geojson.json',
-      'Fasilitas_Umum.geojson',
-      'toponim.geojson'
-    ])
-      .then(function (res) {
+      fetchGeoJSONWithFallback([
+        'fasilitas_umum.geojson',
+        'fasilitas_umum.geojson.json',
+        'Fasilitas_Umum.geojson',
+        'toponim.geojson'
+      ]).then(function (res) {
         renderLayerFasilitas(res.data, { forceShow: true, saveAsMaster: true });
-      })
-      .catch(function (err) {
+      }).catch(function (err) {
         loadNotes.push('Fasum gagal');
-        updateLoadStatusNote();
         console.warn(err);
-      });
+      })
+    ]).then(function () {
+      rapikanUrutanLapisanAtas();
+      updateLoadStatusNote();
+    });
 
     const legend = L.control({ position: 'bottomleft' });
     legend.onAdd = function () {
@@ -2644,7 +2706,7 @@
         '<div class="legend-item"><span class="swatch-desa-icon">' + buatSvgSimbolDesa(SIMBOL_DESA_TOPPONIM.apotek, 15) + '</span>' + SIMBOL_DESA_TOPPONIM.apotek.label + '</div>' +
         '<div class="legend-item"><span class="swatch-desa-icon">' + buatSvgSimbolDesa(SIMBOL_DESA_TOPPONIM.lainnya, 15) + '</span>' + SIMBOL_DESA_TOPPONIM.lainnya.label + '</div>' +
         '<h4>Batas Administrasi</h4>' +
-        '<div class="legend-item"><span class="swatch-line" style="border-top:3px dashed #111827;"></span>Batas Desa Tegalrejo</div>' +
+        '<div class="legend-item"><span class="swatch-line" style="border-top:3.5px dashed #dc2626;"></span>Batas Desa Tegalrejo</div>' +
         '<h4>Persil Tanah</h4>' +
         '<div class="legend-item"><span class="swatch-poly" style="background:rgba(6,182,212,0.45); border-color:#0e7490;"></span>Persil Tegalrejo</div>' +
         '<h4>Zona Nilai Tanah (ZNT)</h4>' +
