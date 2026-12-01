@@ -1104,7 +1104,7 @@
           <option value="jalan">Jaringan Jalan</option>
           <option value="znt">Zona Nilai Tanah (ZNTF)</option>
           <option value="batas">Batas Administrasi</option>
-          <option value="fasilitas">Toponim & Fasilitas Umum</option>
+          <option value="fasilitas">Toponim & Fasilitas Umum (Titik)</option>
         </select>
         <div class="tool-btn-row">
           <button type="button" id="btn-download-geojson" class="tool-btn lime">Unduh GeoJSON</button>
@@ -1554,7 +1554,13 @@
       if (!properties) return [];
 
       const barisMap = new Map();
-      const kolomDiabaikan = ['objectid', 'id', 'fid', 'foto', 'gambar', '_sumber_layer'];
+      const kolomDiabaikan = [
+        'objectid', 'id', 'fid', 'foto', 'gambar', '_sumber_layer',
+        'shape_leng', 'shapeleng', 'shape leng',
+        'shape_area', 'shapearea', 'shape area',
+        'swp',
+        'fungs_pern', 'fungspern', 'fungs pern', 'fungsi_pern', 'fungsi pern'
+      ];
 
       for (const [key, rawVal] of Object.entries(properties)) {
         const keyLower = String(key).trim().toLowerCase();
@@ -1597,10 +1603,18 @@
       const bersih = { layer: namaLayer };
       if (!properties) return bersih;
 
+      const diabaikanEkspor = [
+        'foto', 'gambar',
+        'shape_leng', 'shapeleng', 'shape leng',
+        'shape_area', 'shapearea', 'shape area',
+        'swp',
+        'fungs_pern', 'fungspern', 'fungs pern', 'fungsi_pern', 'fungsi pern'
+      ];
+
       for (const [k, v] of Object.entries(properties)) {
         if (isNilaiKosong(v)) continue;
         const kLower = String(k).trim().toLowerCase();
-        if (kLower === 'foto' || kLower === 'gambar') continue;
+        if (diabaikanEkspor.includes(kLower)) continue;
         const safeKey = String(k).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 10) || 'attr';
         bersih[safeKey] = typeof v === 'number' ? v : String(v).trim();
       }
@@ -2227,6 +2241,7 @@
         ['pl', 'persil', 'jalan', 'znt', 'batas', 'fasilitas'].forEach(function (k) {
           if (overlayState[k]) {
             (layerMap[k].feats || []).forEach(function (f) {
+              if (!f || !f.geometry) return;
               gabungan.push({
                 type: 'Feature',
                 geometry: f.geometry,
@@ -2242,13 +2257,15 @@
       }
 
       const item = layerMap[pilihan] || layerMap.pl;
-      const bersihFeats = item.feats.map(function (f) {
-        return {
-          type: 'Feature',
-          geometry: f.geometry,
-          properties: bersihkanPropertiUntukEkspor(f.properties, pilihan)
-        };
-      });
+      const bersihFeats = (item.feats || [])
+        .filter(function (f) { return f && f.geometry; })
+        .map(function (f) {
+          return {
+            type: 'Feature',
+            geometry: f.geometry,
+            properties: bersihkanPropertiUntukEkspor(f.properties, pilihan)
+          };
+        });
 
       return {
         baseName: item.label,
