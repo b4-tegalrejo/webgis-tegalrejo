@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal WebGIS Desa Tegalrejo — Kabupaten Magelang</title>
 
-  <!-- Google Fonts, Leaflet CSS, Leaflet Draw CSS & jsPDF -->
+  <!-- Google Fonts, Leaflet CSS, Leaflet Draw CSS, jsPDF & shp-write -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/@mapbox/shp-write@0.3.2/shpwrite.js"></script>
 
   <style>
     * {
@@ -141,21 +142,21 @@
     /* Halaman 1: Katalog Beranda */
     .catalog-hero {
       min-height: calc(100vh - 70px);
-      padding: 28px 5% 24px;
+      padding: 32px 5% 24px;
       background:
-        radial-gradient(circle at 78% 45%, rgba(56, 189, 248, 0.12), transparent 44%),
-        radial-gradient(circle at 15% 25%, rgba(140, 198, 63, 0.08), transparent 42%),
+        radial-gradient(circle at 76% 45%, rgba(56, 189, 248, 0.14), transparent 46%),
+        radial-gradient(circle at 15% 25%, rgba(140, 198, 63, 0.09), transparent 42%),
         linear-gradient(135deg, #212549 0%, #171b38 55%, #1d2144 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: 24px;
+      gap: 36px;
       align-items: center;
       margin: auto 0;
     }
@@ -214,31 +215,38 @@
       transform: translateY(-2px);
     }
 
+    /* Showcase HP Katalog Depan yang Lebih Rapi & Proporsional */
     .phone-showcase {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 360px;
+      padding: 16px 28px;
     }
 
     .phone-photo-wrap {
       position: relative;
       width: 100%;
-      max-width: 320px;
+      max-width: 300px;
       margin: 0 auto;
+      border-radius: 28px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
     }
 
     .phone-photo-img {
       width: 100%;
-      height: auto;
+      max-height: 430px;
+      object-fit: contain;
+      border-radius: 20px;
       display: block;
-      mix-blend-mode: lighten;
     }
 
     .phone-card-fallback {
       width: 100%;
-      max-width: 310px;
+      max-width: 300px;
       margin: 0 auto;
       background: #0d1326;
       border: 2px solid rgba(140, 198, 63, 0.45);
@@ -262,19 +270,20 @@
       position: absolute;
       background: #ffffff;
       color: #111827;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.38);
       pointer-events: none;
       z-index: 10;
       white-space: nowrap;
+      border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
-    .chip-fasilitas { top: 38%; left: -18%; }
-    .chip-pl { top: 26%; right: -16%; }
-    .chip-znt { bottom: 30%; right: -14%; }
+    .chip-fasilitas { top: 44%; left: -12px; }
+    .chip-pl { top: 20%; right: -12px; }
+    .chip-znt { bottom: 22%; right: -12px; }
 
     .stats-bar {
       display: flex;
@@ -571,7 +580,7 @@
       line-height: 1.15;
     }
 
-    /* Form Digitasi & Unduh PDF */
+    /* Form Kontrol Panel */
     .tool-select,
     .tool-input {
       width: 100%;
@@ -820,6 +829,9 @@
       .layer-chip {
         display: none;
       }
+      .phone-showcase {
+        padding: 8px 0;
+      }
       .eksplor-strip {
         padding-left: 0;
       }
@@ -907,14 +919,14 @@
             onerror="this.style.display='none'; document.getElementById('hp-fallback').style.display='block';"
           />
           <span class="layer-chip chip-fasilitas">Toponim & Fasilitas</span>
-          <span class="layer-chip chip-pl">Penggunaan Lahan & Persil</span>
+          <span class="layer-chip chip-pl">Penggunaan Lahan</span>
           <span class="layer-chip chip-znt">Zona Nilai Tanah</span>
         </div>
 
         <div id="hp-fallback" class="phone-card-fallback" style="display:none;">
           <div class="phone-map-area">
             <span class="layer-chip" style="position:static; margin-bottom:8px;">Toponim & Fasilitas</span>
-            <span class="layer-chip" style="position:static; align-self:flex-end; margin-bottom:8px;">Penggunaan Lahan & Persil</span>
+            <span class="layer-chip" style="position:static; align-self:flex-end; margin-bottom:8px;">Penggunaan Lahan</span>
             <span class="layer-chip" style="position:static;">Zona Nilai Tanah</span>
           </div>
           <p style="font-size:11.5px; color:#cbd5e1; text-align:center; margin-top:10px; line-height:1.45;">
@@ -1044,7 +1056,27 @@
         </div>
       </div>
 
-      <!-- Fitur Unduh PDF Peta -->
+      <!-- Unduh Data GeoJSON & Shapefile -->
+      <div class="double-frame-card">
+        <div class="frame-heading">Unduh Data Spasial</div>
+        <select id="download-layer-select" class="tool-select" aria-label="Pilih layer untuk diunduh">
+          <option value="all_active">Semua Layer Aktif</option>
+          <option value="pl">Penggunaan Lahan</option>
+          <option value="persil">Persil Tegalrejo</option>
+          <option value="jalan">Jaringan Jalan</option>
+          <option value="znt">Zona Nilai Tanah (ZNTF)</option>
+          <option value="fasilitas">Toponim & Fasilitas Umum</option>
+        </select>
+        <div class="tool-btn-row">
+          <button type="button" id="btn-download-geojson" class="tool-btn lime">Unduh GeoJSON</button>
+          <button type="button" id="btn-download-shp" class="tool-btn">Unduh Shapefile</button>
+        </div>
+        <div id="download-data-status" class="tool-note">
+          Pilih layer lalu unduh dalam format .geojson atau Shapefile (.zip).
+        </div>
+      </div>
+
+      <!-- Unduh PDF Peta -->
       <div class="double-frame-card">
         <div class="frame-heading">Unduh PDF Peta</div>
         <select id="pdf-orientasi" class="tool-select" aria-label="Pilih orientasi kertas PDF">
@@ -1059,7 +1091,7 @@
         </div>
       </div>
 
-      <!-- Fitur Digitasi & Ekspor GeoJSON -->
+      <!-- Fitur Digitasi Peta -->
       <div class="double-frame-card">
         <div class="frame-heading">Digitasi Peta</div>
         <select id="digitasi-kategori-layer" class="tool-select" aria-label="Kategori layer digitasi">
@@ -1077,7 +1109,7 @@
         </div>
         <div class="tool-btn-row">
           <button type="button" id="btn-simpan-digitasi" class="tool-btn lime">Masuk ke Layer</button>
-          <button type="button" id="btn-ekspor-geojson" class="tool-btn">Unduh GeoJSON</button>
+          <button type="button" id="btn-ekspor-geojson" class="tool-btn">Ekspor Digitasi</button>
         </div>
         <div id="digitasi-status" class="tool-note">Klik "Mulai Gambar", gambar di peta, lalu klik "Masuk ke Layer".</div>
       </div>
@@ -1097,21 +1129,21 @@
   <script>
     const map = L.map('map', { zoomControl: true }).setView([-7.4685, 110.2680], 14);
 
-    // Pane khusus agar tiap layer rapi dan mudah diklik
+    // Z-index pane diatur agar ZNT dan Persil tidak tertutup PL
     map.createPane('panePL');
-    map.getPane('panePL').style.zIndex = 410;
+    map.getPane('panePL').style.zIndex = 405;
 
     map.createPane('paneZNT');
-    map.getPane('paneZNT').style.zIndex = 415;
+    map.getPane('paneZNT').style.zIndex = 418;
 
     map.createPane('panePersil');
-    map.getPane('panePersil').style.zIndex = 420;
+    map.getPane('panePersil').style.zIndex = 424;
 
     map.createPane('paneJalan');
-    map.getPane('paneJalan').style.zIndex = 425;
+    map.getPane('paneJalan').style.zIndex = 430;
 
     map.createPane('paneFasilitas');
-    map.getPane('paneFasilitas').style.zIndex = 435;
+    map.getPane('paneFasilitas').style.zIndex = 438;
 
     map.createPane('paneDigitasi');
     map.getPane('paneDigitasi').style.zIndex = 450;
@@ -1119,21 +1151,18 @@
     let sudahFitBounds = false;
     let layerPLBounds = null;
 
-    // Data mentah tiap layer
     let rawDataPL = { type: 'FeatureCollection', features: [] };
     let rawDataPersil = { type: 'FeatureCollection', features: [] };
     let rawDataJalan = { type: 'FeatureCollection', features: [] };
     let rawDataZNT = { type: 'FeatureCollection', features: [] };
     let rawDataFasilitas = { type: 'FeatureCollection', features: [] };
 
-    // Layer Leaflet aktif
     let layerPL = null;
     let layerPersil = null;
     let layerJalan = null;
     let layerZNT = null;
     let layerFasilitas = null;
 
-    // Layer digitasi sementara & hasil digitasi yang sudah dimasukkan ke layer
     const drawnItems = new L.FeatureGroup();
     map.addLayer(drawnItems);
     let activeDrawHandler = null;
@@ -1251,10 +1280,24 @@
       window.scrollTo(0, 0);
     }
 
+    const NILAI_KOSONG = ['', '-', 'null', 'undefined', 'nan', 'none', 'n/a'];
+
+    function isNilaiKosong(val) {
+      if (val === null || val === undefined) return true;
+      if (typeof val === 'number' && Number.isNaN(val)) return true;
+      return NILAI_KOSONG.includes(String(val).trim().toLowerCase());
+    }
+
     function getPropValue(props, keyName) {
       if (!props) return '';
-      if (props[keyName] !== undefined && props[keyName] !== null && String(props[keyName]).trim() !== '') {
+      if (props[keyName] !== undefined && !isNilaiKosong(props[keyName])) {
         return String(props[keyName]).trim();
+      }
+      const targetLower = String(keyName).toLowerCase();
+      for (const [k, v] of Object.entries(props)) {
+        if (String(k).toLowerCase() === targetLower && !isNilaiKosong(v)) {
+          return String(v).trim();
+        }
       }
       return '';
     }
@@ -1262,7 +1305,7 @@
     function getAnyPropText(props) {
       if (!props) return '';
       return Object.values(props)
-        .filter(function (v) { return v !== null && v !== undefined; })
+        .filter(function (v) { return !isNilaiKosong(v); })
         .map(function (v) { return String(v).toLowerCase(); })
         .join(' ');
     }
@@ -1270,6 +1313,9 @@
     const LABEL_ATRIBUT = {
       nilai_laha: 'Nilai Lahan',
       nilai_lahan: 'Nilai Lahan',
+      tipe_hak: 'Tipe Hak',
+      luas_ha: 'Luas (Ha)',
+      nop: 'NOP',
       jenis: 'Jenis',
       kgtn_objek: 'Toponim / Fasilitas',
       nama: 'Toponim / Fasilitas',
@@ -1292,7 +1338,7 @@
 
     function rapikanTeksNilai(val) {
       const str = String(val ?? '').trim().replace(/\s+/g, ' ');
-      if (!str) return '';
+      if (!str || isNilaiKosong(str)) return '';
       const isAllUpperLetters = /^[A-Z\s\/&-]+$/.test(str) && str.length > 3;
       if (isAllUpperLetters) {
         return str.toLowerCase().replace(/\b\w/g, function (h) { return h.toUpperCase(); });
@@ -1301,14 +1347,15 @@
     }
 
     function formatNilaiAtribut(key, val) {
-      if (val === null || val === undefined) return '';
+      if (isNilaiKosong(val)) return '';
       const kLower = String(key).trim().toLowerCase();
-      if ((kLower === 'x' || kLower === 'y') && !isNaN(Number(val))) {
+      if ((kLower === 'x' || kLower === 'y') && !Number.isNaN(Number(val))) {
         return Number(val).toFixed(6);
       }
       return rapikanTeksNilai(val);
     }
 
+    // Menghilangkan nilai/kolom NULL atau kosong agar popup & panel detail tetap rapi
     function bangunBarisAtributRapih(properties) {
       if (!properties) return [];
 
@@ -1318,14 +1365,11 @@
       for (const [key, rawVal] of Object.entries(properties)) {
         const keyLower = String(key).trim().toLowerCase();
         if (kolomDiabaikan.includes(keyLower)) continue;
-        if (rawVal === null || rawVal === undefined) continue;
-
-        const strRaw = String(rawVal).trim();
-        if (strRaw === '' || strRaw === '-' || strRaw.toLowerCase() === 'null') continue;
+        if (isNilaiKosong(rawVal)) continue;
 
         const label = formatLabelAtribut(key);
         const nilai = formatNilaiAtribut(key, rawVal);
-        if (!label || !nilai) continue;
+        if (!label || !nilai || isNilaiKosong(nilai)) continue;
 
         if (!barisMap.has(label)) {
           barisMap.set(label, { label: label, nilaiList: [nilai] });
@@ -1355,20 +1399,37 @@
       return hasilUnik;
     }
 
+    // Membersihkan properti mentah saat ekspor GeoJSON/Shapefile agar tidak membawa nilai NULL
+    function bersihkanPropertiUntukEkspor(properties, namaLayer) {
+      const bersih = { layer: namaLayer };
+      if (!properties) return bersih;
+
+      for (const [k, v] of Object.entries(properties)) {
+        if (isNilaiKosong(v)) continue;
+        const kLower = String(k).trim().toLowerCase();
+        if (kLower === 'foto' || kLower === 'gambar') continue;
+        const safeKey = String(k).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 10) || 'attr';
+        bersih[safeKey] = typeof v === 'number' ? v : String(v).trim();
+      }
+      return bersih;
+    }
+
     function deduplikasiFeatures(features) {
       if (!Array.isArray(features)) return [];
       const seen = new Set();
       const uniqueFeatures = [];
 
-      features.forEach(function (feat) {
+      features.forEach(function (feat, idx) {
         if (!feat || !feat.geometry) return;
         const geomKey = JSON.stringify(feat.geometry);
         const props = feat.properties || {};
         const attrKey = [
           getPropValue(props, 'JENIS'),
           getPropValue(props, 'Nilai_Laha'),
+          getPropValue(props, 'nop'),
           getPropValue(props, 'KGTN_OBJEK'),
-          getPropValue(props, 'NAMA')
+          getPropValue(props, 'NAMA'),
+          idx
         ].join('|').toLowerCase();
 
         const key = `${geomKey}##${attrKey}`;
@@ -1409,7 +1470,7 @@
     }
 
     function getWarnaZNT(nilai) {
-      if (!nilai) return '#cbd5e1';
+      if (!nilai) return '#f472b6';
       const n = String(nilai).replace(/\s+/g, '').toLowerCase();
       if (n.includes('100.000-200.000') || n.includes('100000-200000')) return '#fde047';
       if (n.includes('200.000-500.000') || n.includes('200000-500000')) return '#f59e0b';
@@ -1482,7 +1543,7 @@
     function getFotoUrl(props) {
       if (!props) return '';
       const raw = props.foto || props.FOTO || props.gambar || props.GAMBAR || '';
-      return String(raw).trim();
+      return isNilaiKosong(raw) ? '' : String(raw).trim();
     }
 
     function tampilkanDetailPanel(feature, judul) {
@@ -1505,7 +1566,7 @@
       box.innerHTML =
         '<div class="inspect-heading">' + rapikanTeksNilai(judul) + '</div>' +
         fotoHtml +
-        '<table class="inspect-table">' + (rows || '<tr><td colspan="2">Tidak ada rincian atribut</td></tr>') + '</table>';
+        '<table class="inspect-table">' + (rows || '<tr><td colspan="2">Tidak ada atribut non-null</td></tr>') + '</table>';
     }
 
     function buatPopup(feature, layer, judul) {
@@ -1527,7 +1588,7 @@
         '<div class="custom-popup-wrap">' +
           fotoHtml +
           '<div class="custom-popup-title">' + rapikanTeksNilai(judul) + '</div>' +
-          '<table class="popup-table">' + (rows || '<tr><td colspan="2">Tidak ada rincian atribut</td></tr>') + '</table>' +
+          '<table class="popup-table">' + (rows || '<tr><td colspan="2">Tidak ada atribut non-null</td></tr>') + '</table>' +
         '</div>'
       );
 
@@ -1560,8 +1621,8 @@
               pane: 'panePL',
               fillColor: getWarnaPL(getPropValue(feature.properties, 'JENIS')),
               color: '#1e293b',
-              weight: 1.1,
-              fillOpacity: 0.88
+              weight: 1.0,
+              fillOpacity: 0.78
             };
           },
           onEachFeature: function (feature, layer) {
@@ -1604,15 +1665,16 @@
           style: function () {
             return {
               pane: 'panePersil',
-              fillColor: '#38bdf8',
-              color: '#0369a1',
-              weight: 1.6,
-              dashArray: '4 2',
-              fillOpacity: 0.28
+              fillColor: '#06b6d4',
+              color: '#0e7490',
+              weight: 1.8,
+              fillOpacity: 0.42
             };
           },
           onEachFeature: function (feature, layer) {
-            buatPopup(feature, layer, 'Persil Tegalrejo');
+            const nopVal = getPropValue(feature.properties, 'nop');
+            const judulPersil = nopVal ? 'Persil Tegalrejo — ' + nopVal : 'Persil Tegalrejo';
+            buatPopup(feature, layer, judulPersil);
           }
         }
       );
@@ -1677,8 +1739,8 @@
               pane: 'paneZNT',
               fillColor: getWarnaZNT(nilai),
               color: '#831843',
-              weight: 0.9,
-              fillOpacity: 0.65
+              weight: 1.3,
+              fillOpacity: 0.72
             };
           },
           onEachFeature: function (feature, layer) {
@@ -1843,6 +1905,111 @@
       });
     }
 
+    // Unduh Data Spasial: GeoJSON & Shapefile (.ZIP)
+    function ambilDataUntukDownload(pilihan) {
+      const layerMap = {
+        pl: { label: 'penggunaan_lahan_tegalrejo', feats: rawDataPL.features || [] },
+        persil: { label: 'persil_tegalrejo', feats: rawDataPersil.features || [] },
+        jalan: { label: 'jalan_tegalrejo', feats: rawDataJalan.features || [] },
+        znt: { label: 'zntf_tegalrejo', feats: rawDataZNT.features || [] },
+        fasilitas: { label: 'fasilitas_umum_tegalrejo', feats: rawDataFasilitas.features || [] }
+      };
+
+      if (pilihan === 'all_active') {
+        const gabungan = [];
+        ['pl', 'persil', 'jalan', 'znt', 'fasilitas'].forEach(function (k) {
+          if (overlayState[k]) {
+            (layerMap[k].feats || []).forEach(function (f) {
+              gabungan.push({
+                type: 'Feature',
+                geometry: f.geometry,
+                properties: bersihkanPropertiUntukEkspor(f.properties, k)
+              });
+            });
+          }
+        });
+        return {
+          baseName: 'tegalrejo_semua_layer_aktif',
+          collection: { type: 'FeatureCollection', features: gabungan }
+        };
+      }
+
+      const item = layerMap[pilihan] || layerMap.pl;
+      const bersihFeats = item.feats.map(function (f) {
+        return {
+          type: 'Feature',
+          geometry: f.geometry,
+          properties: bersihkanPropertiUntukEkspor(f.properties, pilihan)
+        };
+      });
+
+      return {
+        baseName: item.label,
+        collection: { type: 'FeatureCollection', features: bersihFeats }
+      };
+    }
+
+    document.getElementById('btn-download-geojson')?.addEventListener('click', function () {
+      const statusEl = document.getElementById('download-data-status');
+      const pilihan = document.getElementById('download-layer-select')?.value || 'all_active';
+      const { baseName, collection } = ambilDataUntukDownload(pilihan);
+
+      if (!collection.features.length) {
+        if (statusEl) statusEl.textContent = 'Tidak ada fitur yang tersedia pada pilihan layer ini.';
+        return;
+      }
+
+      const blob = new Blob([JSON.stringify(collection, null, 2)], {
+        type: 'application/geo+json;charset=utf-8'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.geojson`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      if (statusEl) {
+        statusEl.textContent = `Berhasil mengunduh ${baseName}.geojson (${collection.features.length} fitur).`;
+      }
+    });
+
+    document.getElementById('btn-download-shp')?.addEventListener('click', function () {
+      const statusEl = document.getElementById('download-data-status');
+      const pilihan = document.getElementById('download-layer-select')?.value || 'all_active';
+      const { baseName, collection } = ambilDataUntukDownload(pilihan);
+
+      if (!collection.features.length) {
+        if (statusEl) statusEl.textContent = 'Tidak ada fitur yang tersedia pada pilihan layer ini.';
+        return;
+      }
+
+      if (!window.shpwrite || typeof window.shpwrite.download !== 'function') {
+        if (statusEl) statusEl.textContent = 'Library Shapefile belum termuat. Periksa koneksi internet.';
+        return;
+      }
+
+      try {
+        window.shpwrite.download(collection, {
+          folder: baseName,
+          types: {
+            point: baseName + '_titik',
+            polygon: baseName + '_poligon',
+            polyline: baseName + '_garis'
+          }
+        });
+        if (statusEl) {
+          statusEl.textContent = `Shapefile (.zip) untuk ${baseName} sedang diproses dan diunduh.`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'Gagal membuat Shapefile: pastikan tipe geometri konsisten atau coba per layer.';
+        }
+      }
+    });
+
     // Fitur Unduh PDF Peta
     document.getElementById('btn-unduh-pdf')?.addEventListener('click', function () {
       const statusEl = document.getElementById('pdf-status');
@@ -1957,7 +2124,7 @@
         }
 
         if (overlayState.persil && rawDataPersil.features.length) {
-          doc.setDrawColor(2, 132, 199);
+          doc.setDrawColor(14, 116, 144);
           doc.setLineWidth(0.35);
           rawDataPersil.features.forEach(function (f) {
             const g = f.geometry;
@@ -2012,7 +2179,7 @@
       }
     });
 
-    // Fitur Digitasi Peta + Ekspor GeoJSON
+    // Fitur Digitasi Peta + Ekspor Hasil Digitasi
     function hentikanDrawAktif() {
       if (activeDrawHandler) {
         activeDrawHandler.disable();
@@ -2040,7 +2207,7 @@
         });
         if (statusEl) statusEl.textContent = 'Mode digitasi garis: klik titik-titik ruas jalan, klik ganda untuk selesai.';
       } else {
-        const warnaPoly = kategori === 'znt' ? '#db2777' : (kategori === 'persil' ? '#0284c7' : '#84cc16');
+        const warnaPoly = kategori === 'znt' ? '#db2777' : (kategori === 'persil' ? '#06b6d4' : '#84cc16');
         activeDrawHandler = new L.Draw.Polygon(map, {
           shapeOptions: { color: warnaPoly, weight: 2, fillOpacity: 0.45 }
         });
@@ -2138,14 +2305,14 @@
       }
 
       if (statusEl) {
-        statusEl.textContent = `Fitur tersimpan ke layer (${digitizedFeaturesCollection.features.length} total digitasi siap diunduh).`;
+        statusEl.textContent = `Fitur tersimpan ke layer (${digitizedFeaturesCollection.features.length} total digitasi siap diekspor).`;
       }
     });
 
     document.getElementById('btn-ekspor-geojson')?.addEventListener('click', function () {
       const statusEl = document.getElementById('digitasi-status');
       if (!digitizedFeaturesCollection.features.length) {
-        if (statusEl) statusEl.textContent = 'Belum ada fitur digitasi yang dimasukkan ke layer untuk diunduh.';
+        if (statusEl) statusEl.textContent = 'Belum ada fitur digitasi yang dimasukkan ke layer untuk diekspor.';
         return;
       }
 
@@ -2178,7 +2345,6 @@
       throw new Error('File tidak ditemukan: ' + candidates.join(' / '));
     }
 
-    // Muat semua file sesuai nama terbaru di folder
     fetchGeoJSONWithFallback(['pl_tegalrejo.geojson'])
       .then(function (dataPL) {
         renderLayerPL(dataPL, { setInitialBounds: true, forceShow: true });
@@ -2223,7 +2389,7 @@
         '<div class="legend-item"><span class="swatch-point" style="background:' + SIMBOL_SNI_TOPPONIM.sosial_rth.warna + ';"></span>Sosial / RTH / Olahraga</div>' +
         '<div class="legend-item"><span class="swatch-point" style="background:' + SIMBOL_SNI_TOPPONIM.umum.warna + ';"></span>Toponim & Fasilitas Lainnya</div>' +
         '<h4>Persil Tanah</h4>' +
-        '<div class="legend-item"><span class="swatch-poly" style="background:rgba(56,189,248,0.35); border-color:#0369a1;"></span>Persil Tegalrejo</div>' +
+        '<div class="legend-item"><span class="swatch-poly" style="background:rgba(6,182,212,0.42); border-color:#0e7490;"></span>Persil Tegalrejo</div>' +
         '<h4>Zona Nilai Tanah (ZNT)</h4>' +
         '<div class="legend-item"><span class="swatch-poly" style="background:#fde047;"></span>100.000 - 200.000</div>' +
         '<div class="legend-item"><span class="swatch-poly" style="background:#f59e0b;"></span>200.000 - 500.000</div>' +
