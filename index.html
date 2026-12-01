@@ -1566,6 +1566,12 @@
       'luas_ha': 'Luas (Ha)',
       'nop': 'NOP',
       'jenis': 'Jenis',
+      'fungsi_jal': 'Fungsi Jalan',
+      'fungsi jal': 'Fungsi Jalan',
+      'lebar_jala': 'Lebar Jalan',
+      'lebar jala': 'Lebar Jalan',
+      'kewenangan': 'Kewenangan',
+      'panjang': 'Panjang (m)',
       'kgtn_objek': 'Toponim / Fasilitas',
       'nama': 'Toponim / Fasilitas',
       'toponim': 'Toponim / Fasilitas',
@@ -1573,6 +1579,18 @@
       'x': 'Koordinat X',
       'y': 'Koordinat Y'
     };
+
+    const KOLOM_DIABAIKAN_GLOBAL = [
+      'objectid', 'id', 'fid', 'fid_1', 'fid_2', 'id_fid',
+      'inline_fid', 'inline fid', 'foto', 'gambar', '_sumber_layer',
+      '1_2lebar_j', '1 2lebar j', '1/2_lebar_j', '1/2 lebar j',
+      '1/2 lebar jalan', '1/2_lebar_jalan', '1 2 lebar jalan', '1_2_lebar_jalan',
+      'x_awal', 'x awal', 'x_akhir', 'x akhir', 'y_awal', 'y awal', 'y_akhir', 'y akhir',
+      'shape_leng', 'shapeleng', 'shape leng',
+      'shape_area', 'shapearea', 'shape area',
+      'swp',
+      'fungs_pern', 'fungspern', 'fungs pern', 'fungsi_pern', 'fungsi pern'
+    ];
 
     function formatLabelAtribut(key) {
       if (!key) return '';
@@ -1601,6 +1619,12 @@
       if ((kLower === 'x' || kLower === 'y') && !Number.isNaN(Number(val))) {
         return Number(val).toFixed(6);
       }
+      if (kLower === 'panjang' && !Number.isNaN(Number(val))) {
+        return Number(val).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m';
+      }
+      if ((kLower === 'lebar_jala' || kLower === 'lebar jala') && !Number.isNaN(Number(val))) {
+        return Number(val).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' m';
+      }
       return rapikanTeksNilai(val);
     }
 
@@ -1608,17 +1632,10 @@
       if (!properties) return [];
 
       const barisMap = new Map();
-      const kolomDiabaikan = [
-        'objectid', 'id', 'fid', 'foto', 'gambar', '_sumber_layer',
-        'shape_leng', 'shapeleng', 'shape leng',
-        'shape_area', 'shapearea', 'shape area',
-        'swp',
-        'fungs_pern', 'fungspern', 'fungs pern', 'fungsi_pern', 'fungsi pern'
-      ];
 
       for (const [key, rawVal] of Object.entries(properties)) {
         const keyLower = String(key).trim().toLowerCase();
-        if (kolomDiabaikan.includes(keyLower)) continue;
+        if (KOLOM_DIABAIKAN_GLOBAL.includes(keyLower)) continue;
         if (isNilaiKosong(rawVal)) continue;
 
         const label = formatLabelAtribut(key);
@@ -1657,18 +1674,10 @@
       const bersih = { layer: namaLayer };
       if (!properties) return bersih;
 
-      const diabaikanEkspor = [
-        'foto', 'gambar',
-        'shape_leng', 'shapeleng', 'shape leng',
-        'shape_area', 'shapearea', 'shape area',
-        'swp',
-        'fungs_pern', 'fungspern', 'fungs pern', 'fungsi_pern', 'fungsi pern'
-      ];
-
       for (const [k, v] of Object.entries(properties)) {
         if (isNilaiKosong(v)) continue;
         const kLower = String(k).trim().toLowerCase();
-        if (diabaikanEkspor.includes(kLower)) continue;
+        if (KOLOM_DIABAIKAN_GLOBAL.includes(kLower)) continue;
         const safeKey = String(k).replace(/[^a-zA-Z0-9_]/g, '_').slice(0, 10) || 'attr';
         bersih[safeKey] = typeof v === 'number' ? v : String(v).trim();
       }
