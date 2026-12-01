@@ -1,0 +1,451 @@
+{
+  "type" : "FeatureCollection",
+  "crs" : {
+    "type" : "name",
+    "properties" : {
+      "name" : "EPSG:32749"
+    }
+  },
+  "features" : [
+    {
+      "type" : "Feature",
+      "id" : 0,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419862.32430000044,
+          9175300.2989000008
+        ]
+      },
+      "properties" : {
+        "FID" : 0,
+        "JENIS_UTAM" : "Perkantoran dan Perdagangan Jasa",
+        "JENIS" : "Perkantoran",
+        "KGTN_OBJEK" : "Kantor Pemerintah",
+        "NAMA_OBJEK" : "Kantor Desa Tegalrejo",
+        "X" : 110.27373455199999,
+        "Y" : -7.4602982905099999
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 1,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419409.06469999999,
+          9175186.8720999993
+        ]
+      },
+      "properties" : {
+        "FID" : 1,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Apotek",
+        "NAMA_OBJEK" : "Apotek Moro Sehat",
+        "X" : 110.269625312,
+        "Y" : -7.4613174738600003
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 2,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          420850.06209999975,
+          9175451.3288000003
+        ]
+      },
+      "properties" : {
+        "FID" : 2,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "Pendidikan Lain",
+        "NAMA_OBJEK" : "TK Tut Wuri Handayani",
+        "X" : 110.282687888,
+        "Y" : -7.4589468287100003
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 3,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419176.58739999961,
+          9175070.8958000001
+        ]
+      },
+      "properties" : {
+        "FID" : 3,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "Pesantren",
+        "NAMA_OBJEK" : "Pesantren Asrama Perguruan Santri (API)",
+        "X" : 110.26751680300001,
+        "Y" : -7.4623629978399997
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 4,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419891.34750000015,
+          9175317.7639000006
+        ]
+      },
+      "properties" : {
+        "FID" : 4,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SD / Setingkat",
+        "NAMA_OBJEK" : "SD N Tegalrejo",
+        "X" : 110.273997827,
+        "Y" : -7.4601407506799999
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 5,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          420513.00050000008,
+          9175374.5080999993
+        ]
+      },
+      "properties" : {
+        "FID" : 5,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SD / Setingkat",
+        "NAMA_OBJEK" : "SD N Wonosuko",
+        "X" : 110.279632228,
+        "Y" : -7.4596367110699999
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 6,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          420627.89749999996,
+          9175507.3148999996
+        ]
+      },
+      "properties" : {
+        "FID" : 6,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SMP / Setingkat",
+        "NAMA_OBJEK" : "MTS AL-Anwar",
+        "X" : 110.28067541199999,
+        "Y" : -7.4584371601399999
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 7,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419273.07880000025,
+          9175146.2814000007
+        ]
+      },
+      "properties" : {
+        "FID" : 7,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Apotek",
+        "NAMA_OBJEK" : "Apotek",
+        "X" : 110.268392365,
+        "Y" : -7.4616825804399998
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 8,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          418818.24789999984,
+          9175068.2599999998
+        ]
+      },
+      "properties" : {
+        "FID" : 8,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Praktek Dokter",
+        "NAMA_OBJEK" : "Dokter Gigi",
+        "X" : 110.2642694,
+        "Y" : -7.4623814449800001
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 9,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419943.29739999957,
+          9175214.1989999991
+        ]
+      },
+      "properties" : {
+        "FID" : 9,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Puskesmas",
+        "NAMA_OBJEK" : "Puskesmas Tegalrejo",
+        "X" : 110.274467065,
+        "Y" : -7.4610782734400001
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 10,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419299.49619999994,
+          9175176.4904999994
+        ]
+      },
+      "properties" : {
+        "FID" : 10,
+        "JENIS_UTAM" : "Perkantoran dan Perdagangan Jasa",
+        "JENIS" : "Perkantoran",
+        "KGTN_OBJEK" : "Kantor Pemerintah",
+        "NAMA_OBJEK" : "Kantor Urusan Agama Tegalrejo",
+        "X" : 110.26863222,
+        "Y" : -7.4614097341100001
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 11,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419795.74500000011,
+          9175239.8772
+        ]
+      },
+      "properties" : {
+        "FID" : 11,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SMP / Setingkat",
+        "NAMA_OBJEK" : "MTs Yakti Tegalrejo Magelang",
+        "X" : 110.27313029299999,
+        "Y" : -7.4608438161799997
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 12,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419872.13370000012,
+          9175266.7079000007
+        ]
+      },
+      "properties" : {
+        "FID" : 12,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "Pendidikan Lain",
+        "NAMA_OBJEK" : "TK Dharma Wanita Tegalrejo",
+        "X" : 110.273822946,
+        "Y" : -7.4606022688399998
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 13,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419499.60360000003,
+          9175183.3244000003
+        ]
+      },
+      "properties" : {
+        "FID" : 13,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Apotek",
+        "NAMA_OBJEK" : "Apotek Perintas Farma",
+        "X" : 110.270445744,
+        "Y" : -7.4613509178799999
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 14,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          420066.56630000006,
+          9175241.1164999995
+        ]
+      },
+      "properties" : {
+        "FID" : 14,
+        "JENIS_UTAM" : "Pertahanan dan Keamanan",
+        "JENIS" : "Pertahanan dan Keamanan",
+        "KGTN_OBJEK" : "Kantor Polisi",
+        "NAMA_OBJEK" : "Polsek Tegalrejo",
+        "X" : 110.275584559,
+        "Y" : -7.4608366352499997
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 15,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419774.0661000004,
+          9175205.0748999994
+        ]
+      },
+      "properties" : {
+        "FID" : 15,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Kesehatan",
+        "KGTN_OBJEK" : "Praktek Dokter",
+        "NAMA_OBJEK" : "Praktek Dokter Umum",
+        "X" : 110.272933314,
+        "Y" : -7.4611582816100004
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 16,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419435.15409999993,
+          9175226.9701000005
+        ]
+      },
+      "properties" : {
+        "FID" : 16,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SMP / Setingkat",
+        "NAMA_OBJEK" : "SMP BINA PUTRA Tegalrejo",
+        "X" : 110.26986234100001,
+        "Y" : -7.4609551763299997
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 17,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          421549.2229000004,
+          9175454.5123999994
+        ]
+      },
+      "properties" : {
+        "FID" : 17,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SMP / Setingkat",
+        "NAMA_OBJEK" : "SMPN 1 Tegalrejo",
+        "X" : 110.289023884,
+        "Y" : -7.45892826579
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 18,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          420556.36060000025,
+          9175382.5128000006
+        ]
+      },
+      "properties" : {
+        "FID" : 18,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "Pendidikan Lain",
+        "NAMA_OBJEK" : "TK/Sederajat",
+        "X" : 110.28002528499999,
+        "Y" : -7.4595649480899997
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 19,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419723.56259999983,
+          9175350.5193000007
+        ]
+      },
+      "properties" : {
+        "FID" : 19,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "Pendidikan Lain",
+        "NAMA_OBJEK" : "KB TK IT Al-Ma'ruf Tegalrejo",
+        "X" : 110.27247781299999,
+        "Y" : -7.459841977
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 20,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419699.97499999963,
+          9175366.9301999994
+        ]
+      },
+      "properties" : {
+        "FID" : 20,
+        "JENIS_UTAM" : "Fasilitas Umum dan Sosial",
+        "JENIS" : "Pendidikan",
+        "KGTN_OBJEK" : "SD / Setingkat",
+        "NAMA_OBJEK" : "SD IT Al-Ma'ruf Tegalrejo",
+        "X" : 110.272264302,
+        "Y" : -7.4596931878300001
+      }
+    },
+    {
+      "type" : "Feature",
+      "id" : 21,
+      "geometry" : {
+        "type" : "Point",
+        "coordinates" : [
+          419872.61670000013,
+          9175253.5425000004
+        ]
+      },
+      "properties" : {
+        "FID" : 21,
+        "JENIS_UTAM" : "Pertahanan dan Keamanan",
+        "JENIS" : "Pertahanan dan Keamanan",
+        "KGTN_OBJEK" : "Instalasi TNI (AD/AL/AU)",
+        "NAMA_OBJEK" : "Koramil 09 / Tegalrejo",
+        "X" : 110.273827127,
+        "Y" : -7.4607213577399998
+      }
+    }
+  ]
+}

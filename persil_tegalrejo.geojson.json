@@ -1,0 +1,52 @@
+{
+  "type" : "FeatureCollection",
+  "features" : [
+    {
+      "type" : "Feature",
+      "id" : 2510,
+      "geometry" : {
+        "type" : "Polygon",
+        "coordinates" : [
+          [
+            [
+              110.26500605654419,
+              -7.4625652903385102
+            ],
+            [
+              110.26497390555548,
+              -7.4623903959137898
+            ],
+            [
+              110.26473156316878,
+              -7.4624006659868485
+            ],
+            [
+              110.26473103754728,
+              -7.4624983517252801
+            ],
+            [
+              110.26486465216132,
+              -7.4625849542836491
+            ],
+            [
+              110.26500605654419,
+              -7.4625652903385102
+            ]
+          ]
+        ]
+      },
+      "properties" : {
+        "FID" : 2510,
+        "nop" : "33.08.180.006.016.0003.0",
+        "Tipe Hak" : "Kosong/Belum Terverifikasi",
+        "X" : 110.26487162399999,
+        "Y" : -7.4624807237999997,
+        "Provinsi" : "Provinsi Jawa Tengah",
+        "Kabupaten" : "Kabupaten Magelang",
+        "Kecamatan" : "Kecamatan Tegalrejo",
+        "Desa" : "Desa Tegalrejo",
+        "Luas (Ha)" : 0.051537129991799997
+      }
+    }
+  ]
+}
