@@ -1321,7 +1321,6 @@
         }
       }
 
-      // Hilangkan baris kembar persis (baik label maupun nilai sama)
       const hasilUnik = [];
       const seenSignature = new Set();
 
@@ -1337,7 +1336,6 @@
       return hasilUnik;
     }
 
-    // Deduplikasi fitur GeoJSON agar tidak ada geometri/atribut ganda saat dimuat atau di-upload
     function deduplikasiFeatures(features) {
       if (!Array.isArray(features)) return [];
       const seen = new Set();
@@ -1824,7 +1822,7 @@
             const merged = deduplikasiFeatures(base.concat(incomingFeatures));
             renderLayerZNT({ type: 'FeatureCollection', features: merged }, { forceShow: true });
             if (layerZNT && layerZNT.getBounds().isValid()) map.fitBounds(layerZNT.getBounds());
-            if (statusEl) statusEl.textContent = `ZNT diperbarui (${merged.length} fitur unik).`;
+            if (statusEl) statusEl.textContent = `ZNTF diperbarui (${merged.length} fitur unik).`;
           } else {
             const base = mode === 'append' ? rawDataFasilitas.features : [];
             const merged = deduplikasiFeatures(base.concat(incomingFeatures));
@@ -1993,42 +1991,42 @@
       if (statusEl) statusEl.textContent = 'File digitasi-tegalrejo.geojson berhasil diunduh.';
     });
 
+    // Helper fetch dengan fallback nama file (.json / .geojson)
+    async function fetchGeoJSONWithFallback(candidates) {
+      for (const path of candidates) {
+        try {
+          const res = await fetch(path);
+          if (res.ok) {
+            return await res.json();
+          }
+        } catch (_) {
+          // lanjut ke kandidat berikutnya
+        }
+      }
+      throw new Error('File tidak ditemukan: ' + candidates.join(' / '));
+    }
+
     // Muat tiap GeoJSON secara mandiri + deduplikasi otomatis
-    fetch('pl_tegalrejo.geojson')
-      .then(function (res) {
-        if (!res.ok) throw new Error('pl_tegalrejo.geojson tidak ditemukan');
-        return res.json();
-      })
+    fetchGeoJSONWithFallback(['pl_tegalrejo.geojson'])
       .then(function (dataPL) {
         renderLayerPL(dataPL, { setInitialBounds: true, forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
-    fetch('jalan_tegalrejo.geojson')
-      .then(function (res) {
-        if (!res.ok) throw new Error('jalan_tegalrejo.geojson tidak ditemukan');
-        return res.json();
-      })
+    fetchGeoJSONWithFallback(['jalan_tegalrejo.geojson'])
       .then(function (dataJalan) {
         renderLayerJalan(dataJalan, { forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
-    fetch('znt_tegalrejo.geojson')
-      .then(function (res) {
-        if (!res.ok) throw new Error('znt_tegalrejo.geojson tidak ditemukan');
-        return res.json();
-      })
+    // File ZNT baru bernama ZNTF (mendukung ZNTF.json maupun ZNTF.geojson)
+    fetchGeoJSONWithFallback(['ZNTF.json', 'ZNTF.geojson'])
       .then(function (dataZNT) {
         renderLayerZNT(dataZNT, { forceShow: true });
       })
       .catch(function (err) { console.warn(err); });
 
-    fetch('fasilitas_umum.geojson')
-      .then(function (res) {
-        if (!res.ok) throw new Error('fasilitas_umum.geojson tidak ditemukan');
-        return res.json();
-      })
+    fetchGeoJSONWithFallback(['fasilitas_umum.geojson'])
       .then(function (dataFasilitas) {
         renderLayerFasilitas(dataFasilitas, { forceShow: true });
       })
