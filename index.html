@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mapbox/shp-write@0.3.2/shpwrite.js"></script>
   <script src="https://unpkg.com/@mapbox/shp-write@0.3.2/shpwrite.js"></script>
 
   <style>
@@ -215,38 +216,37 @@
       transform: translateY(-2px);
     }
 
-    /* Showcase HP Katalog Depan yang Lebih Rapi & Proporsional */
+    /* Showcase HP Katalog Depan: tanpa kotak latar luar agar menyatu */
     .phone-showcase {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px 28px;
+      padding: 12px 32px;
     }
 
     .phone-photo-wrap {
       position: relative;
       width: 100%;
-      max-width: 300px;
+      max-width: 285px;
       margin: 0 auto;
-      border-radius: 28px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      background: transparent;
+      border: none;
+      box-shadow: none;
     }
 
     .phone-photo-img {
       width: 100%;
-      max-height: 430px;
+      max-height: 440px;
       object-fit: contain;
-      border-radius: 20px;
+      border-radius: 24px;
       display: block;
+      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.55));
     }
 
     .phone-card-fallback {
       width: 100%;
-      max-width: 300px;
+      max-width: 285px;
       margin: 0 auto;
       background: #0d1326;
       border: 2px solid rgba(140, 198, 63, 0.45);
@@ -281,9 +281,9 @@
       border: 1px solid rgba(15, 23, 42, 0.08);
     }
 
-    .chip-fasilitas { top: 44%; left: -12px; }
-    .chip-pl { top: 20%; right: -12px; }
-    .chip-znt { bottom: 22%; right: -12px; }
+    .chip-fasilitas { top: 46%; left: -24px; }
+    .chip-pl { top: 22%; right: -24px; }
+    .chip-znt { bottom: 20%; right: -24px; }
 
     .stats-bar {
       display: flex;
@@ -859,7 +859,7 @@
 
   <!-- Navigasi Atas -->
   <nav class="navbar">
-    <div class="brand" onclick="bukaView('map')">
+    <div class="brand" onclick="bukaView('home')">
       <div class="brand-logos">
         <img
           src="logo-kab.png"
@@ -884,15 +884,15 @@
     </div>
 
     <ul class="nav-links">
-      <li><button type="button" id="nav-home" class="pill-btn" onclick="bukaView('home')">Beranda</button></li>
-      <li><button type="button" id="nav-map" class="pill-btn active" onclick="bukaView('map')">Peta Interaktif</button></li>
+      <li><button type="button" id="nav-home" class="pill-btn active" onclick="bukaView('home')">Beranda</button></li>
+      <li><button type="button" id="nav-map" class="pill-btn" onclick="bukaView('map')">Peta Interaktif</button></li>
     </ul>
 
-    <button type="button" id="nav-cta" class="pill-btn" onclick="bukaView('home')">Beranda</button>
+    <button type="button" id="nav-cta" class="pill-btn" onclick="bukaView('map')">Peta Interaktif</button>
   </nav>
 
-  <!-- Halaman 1: Katalog Beranda -->
-  <section id="home-view" class="catalog-hero hidden-view">
+  <!-- Halaman 1: Katalog Beranda (tampil pertama saat link dibuka) -->
+  <section id="home-view" class="catalog-hero">
     <div class="hero-grid">
       <div>
         <h1 class="hero-title">Data Terpadu,<br />Tegalrejo Lebih Maju</h1>
@@ -949,7 +949,7 @@
   </section>
 
   <!-- Halaman 2: Peta Interaktif + Sidebar Kanan -->
-  <section id="map-view">
+  <section id="map-view" class="hidden-view">
     <div class="map-stage">
       <div id="map"></div>
 
@@ -1054,6 +1054,7 @@
             <span class="summary-pill-lbl">Toponim / Fasum</span>
           </div>
         </div>
+        <div id="layer-load-status" class="tool-note">Memuat dataset GeoJSON...</div>
       </div>
 
       <!-- Unduh Data GeoJSON & Shapefile -->
@@ -1399,7 +1400,6 @@
       return hasilUnik;
     }
 
-    // Membersihkan properti mentah saat ekspor GeoJSON/Shapefile agar tidak membawa nilai NULL
     function bersihkanPropertiUntukEkspor(properties, namaLayer) {
       const bersih = { layer: namaLayer };
       if (!properties) return bersih;
@@ -1949,6 +1949,10 @@
       };
     }
 
+    function getShpWriteLib() {
+      return window.shpwrite || window.shpWrite || null;
+    }
+
     document.getElementById('btn-download-geojson')?.addEventListener('click', function () {
       const statusEl = document.getElementById('download-data-status');
       const pilihan = document.getElementById('download-layer-select')?.value || 'all_active';
@@ -1986,26 +1990,67 @@
         return;
       }
 
-      if (!window.shpwrite || typeof window.shpwrite.download !== 'function') {
-        if (statusEl) statusEl.textContent = 'Library Shapefile belum termuat. Periksa koneksi internet.';
+      const shpLib = getShpWriteLib();
+      if (!shpLib) {
+        // Fallback otomatis ke .geojson jika library shp-write diblokir jaringan
+        const blob = new Blob([JSON.stringify(collection, null, 2)], {
+          type: 'application/geo+json;charset=utf-8'
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.geojson`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) {
+          statusEl.textContent = `Library SHP gagal dimuat; file ${baseName}.geojson diunduh sebagai gantinya.`;
+        }
         return;
       }
 
       try {
-        window.shpwrite.download(collection, {
-          folder: baseName,
-          types: {
-            point: baseName + '_titik',
-            polygon: baseName + '_poligon',
-            polyline: baseName + '_garis'
-          }
+        const points = collection.features.filter(function (f) {
+          return f.geometry && (f.geometry.type === 'Point' || f.geometry.type === 'MultiPoint');
         });
+        const lines = collection.features.filter(function (f) {
+          return f.geometry && (f.geometry.type === 'LineString' || f.geometry.type === 'MultiLineString');
+        });
+        const polys = collection.features.filter(function (f) {
+          return f.geometry && (f.geometry.type === 'Polygon' || f.geometry.type === 'MultiPolygon');
+        });
+
+        const groups = [points, lines, polys].filter(function (arr) { return arr.length > 0; });
+        const targetCollection = groups.length === 1
+          ? { type: 'FeatureCollection', features: groups[0] }
+          : collection;
+
+        if (typeof shpLib.download === 'function') {
+          shpLib.download(targetCollection, {
+            folder: baseName,
+            types: {
+              point: baseName + '_titik',
+              polygon: baseName + '_poligon',
+              polyline: baseName + '_garis'
+            }
+          });
+        } else if (typeof shpLib.zip === 'function') {
+          const zipBase64 = shpLib.zip(targetCollection);
+          const link = document.createElement('a');
+          link.href = 'data:application/zip;base64,' + zipBase64;
+          link.download = `${baseName}.zip`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
         if (statusEl) {
           statusEl.textContent = `Shapefile (.zip) untuk ${baseName} sedang diproses dan diunduh.`;
         }
       } catch (err) {
         if (statusEl) {
-          statusEl.textContent = 'Gagal membuat Shapefile: pastikan tipe geometri konsisten atau coba per layer.';
+          statusEl.textContent = 'Gagal membuat Shapefile (.zip): ' + (err && err.message ? err.message : 'cek tipe geometri.');
         }
       }
     });
@@ -2336,7 +2381,7 @@
         try {
           const res = await fetch(path);
           if (res.ok) {
-            return await res.json();
+            return { data: await res.json(), usedPath: path };
           }
         } catch (_) {
           // lanjut ke kandidat berikutnya
@@ -2345,35 +2390,67 @@
       throw new Error('File tidak ditemukan: ' + candidates.join(' / '));
     }
 
-    fetchGeoJSONWithFallback(['pl_tegalrejo.geojson'])
-      .then(function (dataPL) {
-        renderLayerPL(dataPL, { setInitialBounds: true, forceShow: true });
-      })
-      .catch(function (err) { console.warn(err); });
+    const loadNotes = [];
+    function updateLoadStatusNote() {
+      const el = document.getElementById('layer-load-status');
+      if (!el) return;
+      el.textContent = loadNotes.length > 0 ? loadNotes.join(' | ') : 'Semua layer GeoJSON siap.';
+    }
 
-    fetchGeoJSONWithFallback(['persil_tegalrejo.geojson'])
-      .then(function (dataPersil) {
-        renderLayerPersil(dataPersil, { forceShow: true });
+    fetchGeoJSONWithFallback(['pl_tegalrejo.geojson', 'PL_Tegalrejo.geojson'])
+      .then(function (res) {
+        renderLayerPL(res.data, { setInitialBounds: true, forceShow: true });
       })
-      .catch(function (err) { console.warn(err); });
+      .catch(function (err) {
+        loadNotes.push('PL gagal');
+        updateLoadStatusNote();
+        console.warn(err);
+      });
 
-    fetchGeoJSONWithFallback(['jalan_tegalrejo.geonjson', 'jalan_tegalrejo.geojson'])
-      .then(function (dataJalan) {
-        renderLayerJalan(dataJalan, { forceShow: true });
+    fetchGeoJSONWithFallback([
+      'persil_tegalrejo.geojson',
+      'Persil_Tegalrejo.geojson',
+      'persil.geojson',
+      'PERSIL.geojson'
+    ])
+      .then(function (res) {
+        renderLayerPersil(res.data, { forceShow: true });
       })
-      .catch(function (err) { console.warn(err); });
+      .catch(function (err) {
+        loadNotes.push('Persil belum ketemu');
+        updateLoadStatusNote();
+        console.warn(err);
+      });
 
-    fetchGeoJSONWithFallback(['ZNTF.json', 'ZNTF.geojson', 'ZNTF'])
-      .then(function (dataZNT) {
-        renderLayerZNT(dataZNT, { forceShow: true });
+    fetchGeoJSONWithFallback(['jalan_tegalrejo.geonjson', 'jalan_tegalrejo.geojson', 'Jalan_Tegalrejo.geojson'])
+      .then(function (res) {
+        renderLayerJalan(res.data, { forceShow: true });
       })
-      .catch(function (err) { console.warn(err); });
+      .catch(function (err) {
+        loadNotes.push('Jalan gagal');
+        updateLoadStatusNote();
+        console.warn(err);
+      });
 
-    fetchGeoJSONWithFallback(['fasilitas_umum.geojson'])
-      .then(function (dataFasilitas) {
-        renderLayerFasilitas(dataFasilitas, { forceShow: true });
+    fetchGeoJSONWithFallback(['ZNTF.json', 'ZNTF.geojson', 'ZNTF', 'znt_tegalrejo.geojson'])
+      .then(function (res) {
+        renderLayerZNT(res.data, { forceShow: true });
       })
-      .catch(function (err) { console.warn(err); });
+      .catch(function (err) {
+        loadNotes.push('ZNT gagal');
+        updateLoadStatusNote();
+        console.warn(err);
+      });
+
+    fetchGeoJSONWithFallback(['fasilitas_umum.geojson', 'Fasilitas_Umum.geojson', 'toponim.geojson'])
+      .then(function (res) {
+        renderLayerFasilitas(res.data, { forceShow: true });
+      })
+      .catch(function (err) {
+        loadNotes.push('Fasum gagal');
+        updateLoadStatusNote();
+        console.warn(err);
+      });
 
     // Legenda terstandar SNI + Persil + ZNT + Jalan + PL
     const legend = L.control({ position: 'bottomleft' });
