@@ -2081,7 +2081,15 @@
       );
 
       layer.on('click', function (e) {
-        if (isMeasuringDistance) return;
+        if (isMeasuringDistance) {
+          if (e && e.latlng) {
+            prosesKlikUkur(e.latlng);
+          }
+          if (e && e.originalEvent) {
+            L.DomEvent.stop(e);
+          }
+          return;
+        }
         L.DomEvent.stopPropagation(e);
         tampilkanDetailPanel(feature, judul);
       });
@@ -2381,6 +2389,7 @@
     const measureLayerGroup = L.layerGroup().addTo(map);
     let measurePolyline = null;
     let measurePreviewLine = null;
+    let lastMeasureClickTime = 0;
 
     function formatJarak(meter) {
       if (meter >= 1000) {
@@ -2399,6 +2408,8 @@
 
     function nonaktifkanModeUkur(keteranganStatus) {
       isMeasuringDistance = false;
+      lastMeasureClickTime = 0;
+      map.doubleClickZoom.enable();
       document.getElementById('map')?.classList.remove('measuring-cursor');
       document.getElementById('btn-mulai-ukur')?.classList.remove('active-draw');
       if (measurePreviewLine) {
@@ -2421,14 +2432,79 @@
       if (valEl) valEl.textContent = '0,00 m';
     }
 
+    function tambahTitikUkur(latlng) {
+      measurePoints.push(latlng);
+
+      L.circleMarker(latlng, {
+        pane: 'paneMeasure',
+        radius: 5.5,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: '#8cc63f',
+        fillOpacity: 1,
+        interactive: false
+      }).addTo(measureLayerGroup);
+
+      if (!measurePolyline) {
+        measurePolyline = L.polyline(measurePoints, {
+          pane: 'paneMeasure',
+          color: '#facc15',
+          weight: 3.5,
+          opacity: 0.95,
+          interactive: false
+        }).addTo(measureLayerGroup);
+      } else {
+        measurePolyline.setLatLngs(measurePoints);
+      }
+
+      const totalMeter = hitungTotalJarakMeter(measurePoints);
+      const valEl = document.getElementById('measure-total-val');
+      if (valEl) valEl.textContent = formatJarak(totalMeter);
+
+      if (measurePoints.length > 1) {
+        L.tooltip({
+          permanent: true,
+          direction: 'top',
+          offset: [0, -6],
+          className: 'measure-tooltip-label',
+          interactive: false
+        })
+          .setLatLng(latlng)
+          .setContent(formatJarak(totalMeter))
+          .addTo(measureLayerGroup);
+      }
+    }
+
+    function prosesKlikUkur(latlng) {
+      if (!isMeasuringDistance || !latlng) return;
+
+      const now = Date.now();
+      const isDoubleTap = now - lastMeasureClickTime < 320 && measurePoints.length >= 2;
+      lastMeasureClickTime = now;
+
+      if (isDoubleTap) {
+        const totalMeter = hitungTotalJarakMeter(measurePoints);
+        const valEl = document.getElementById('measure-total-val');
+        if (valEl) valEl.textContent = formatJarak(totalMeter);
+        nonaktifkanModeUkur('Pengukuran selesai (' + formatJarak(totalMeter) + '). Klik "Mulai Ukur" untuk ukur ulang.');
+        return;
+      }
+
+      tambahTitikUkur(latlng);
+    }
+
     document.getElementById('btn-mulai-ukur')?.addEventListener('click', function () {
-      hentikanDrawAktif();
+      if (typeof hentikanDrawAktif === 'function') {
+        hentikanDrawAktif();
+      }
       measurePoints = [];
       measurePolyline = null;
       measurePreviewLine = null;
+      lastMeasureClickTime = 0;
       measureLayerGroup.clearLayers();
 
       isMeasuringDistance = true;
+      map.doubleClickZoom.disable();
       document.getElementById('map')?.classList.add('measuring-cursor');
       this.classList.add('active-draw');
 
@@ -2446,49 +2522,12 @@
     });
 
     map.on('click', function (e) {
-      if (!isMeasuringDistance) return;
-      const latlng = e.latlng;
-      measurePoints.push(latlng);
-
-      L.circleMarker(latlng, {
-        pane: 'paneMeasure',
-        radius: 5,
-        color: '#ffffff',
-        weight: 1.8,
-        fillColor: '#8cc63f',
-        fillOpacity: 1
-      }).addTo(measureLayerGroup);
-
-      if (!measurePolyline) {
-        measurePolyline = L.polyline(measurePoints, {
-          pane: 'paneMeasure',
-          color: '#facc15',
-          weight: 3.5,
-          opacity: 0.95
-        }).addTo(measureLayerGroup);
-      } else {
-        measurePolyline.setLatLngs(measurePoints);
-      }
-
-      const totalMeter = hitungTotalJarakMeter(measurePoints);
-      const valEl = document.getElementById('measure-total-val');
-      if (valEl) valEl.textContent = formatJarak(totalMeter);
-
-      if (measurePoints.length > 1) {
-        L.tooltip({
-          permanent: true,
-          direction: 'top',
-          offset: [0, -6],
-          className: 'measure-tooltip-label'
-        })
-          .setLatLng(latlng)
-          .setContent(formatJarak(totalMeter))
-          .addTo(measureLayerGroup);
-      }
+      if (!isMeasuringDistance || !e || !e.latlng) return;
+      prosesKlikUkur(e.latlng);
     });
 
     map.on('mousemove', function (e) {
-      if (!isMeasuringDistance || measurePoints.length === 0) return;
+      if (!isMeasuringDistance || measurePoints.length === 0 || !e || !e.latlng) return;
       const lastPt = measurePoints[measurePoints.length - 1];
       const previewCoords = [lastPt, e.latlng];
 
@@ -2498,7 +2537,8 @@
           color: '#facc15',
           weight: 2.2,
           dashArray: '6 6',
-          opacity: 0.85
+          opacity: 0.85,
+          interactive: false
         }).addTo(measureLayerGroup);
       } else {
         measurePreviewLine.setLatLngs(previewCoords);
@@ -2511,7 +2551,9 @@
 
     map.on('dblclick', function (e) {
       if (!isMeasuringDistance) return;
-      L.DomEvent.stop(e);
+      if (e && e.originalEvent) {
+        L.DomEvent.stop(e);
+      }
       const totalMeter = hitungTotalJarakMeter(measurePoints);
       const valEl = document.getElementById('measure-total-val');
       if (valEl) valEl.textContent = formatJarak(totalMeter);
